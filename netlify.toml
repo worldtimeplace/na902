@@ -1,0 +1,14 @@
+[build]
+  publish = "."
+
+# サイト全体をパスコードの入口で守る
+[[edge_functions]]
+  function = "gate"
+  path = "/*"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"

@@ -1,0 +1,204 @@
+{
+  "note": "room902 In-Room Bar のメニュー。price は税込の円。0 は無料。id は変えないでください（注文の照合に使います）。以下はサンプルです。",
+  "categories": [
+    {
+      "id": "welcome",
+      "label": "Welcome",
+      "jp": "ウェルカム（無料）"
+    },
+    {
+      "id": "champagne",
+      "label": "Champagne",
+      "jp": "シャンパーニュ"
+    },
+    {
+      "id": "wine",
+      "label": "Wine",
+      "jp": "ワイン"
+    },
+    {
+      "id": "spirits",
+      "label": "Spirits",
+      "jp": "スピリッツ"
+    },
+    {
+      "id": "beer",
+      "label": "Beer",
+      "jp": "ビール"
+    },
+    {
+      "id": "soft",
+      "label": "Soft Drinks",
+      "jp": "ソフトドリンク"
+    },
+    {
+      "id": "snacks",
+      "label": "Bites",
+      "jp": "おつまみ"
+    }
+  ],
+  "items": [
+    {
+      "id": "w-water",
+      "cat": "welcome",
+      "name": "ミネラルウォーター",
+      "desc": "500ml",
+      "price": 0,
+      "icon": "bottle"
+    },
+    {
+      "id": "w-spark",
+      "cat": "welcome",
+      "name": "スパークリングウォーター",
+      "desc": "500ml",
+      "price": 0,
+      "icon": "bottle"
+    },
+    {
+      "id": "w-coffee",
+      "cat": "welcome",
+      "name": "コーヒー（カプセル）",
+      "desc": "お部屋のマシンで",
+      "price": 0,
+      "icon": "cup"
+    },
+    {
+      "id": "c-half",
+      "cat": "champagne",
+      "name": "ボランジェ スペシャル・キュヴェ ハーフ",
+      "desc": "375ml · Brut",
+      "price": 12000,
+      "icon": "champagne",
+      "img": "img/menu/bollinger-sc-375.jpg",
+      "small": true
+    },
+    {
+      "id": "c-brut",
+      "cat": "champagne",
+      "name": "ボランジェ スペシャル・キュヴェ",
+      "desc": "750ml · Brut",
+      "price": 24000,
+      "icon": "champagne",
+      "img": "img/menu/bollinger-sc-750.jpg"
+    },
+    {
+      "id": "c-rose",
+      "cat": "champagne",
+      "name": "ボランジェ ロゼ",
+      "desc": "750ml · Brut Rosé",
+      "price": 30000,
+      "icon": "champagne",
+      "img": "img/menu/bollinger-rose-750.jpg"
+    },
+    {
+      "id": "v-white",
+      "cat": "wine",
+      "name": "シャルドネ",
+      "desc": "白 · 750ml",
+      "price": 8800,
+      "icon": "wine"
+    },
+    {
+      "id": "v-pinot",
+      "cat": "wine",
+      "name": "ピノ・ノワール",
+      "desc": "赤 · 750ml",
+      "price": 12000,
+      "icon": "wine"
+    },
+    {
+      "id": "v-cab",
+      "cat": "wine",
+      "name": "カベルネ・ソーヴィニヨン",
+      "desc": "赤 · 750ml",
+      "price": 9800,
+      "icon": "wine"
+    },
+    {
+      "id": "s-malt",
+      "cat": "spirits",
+      "name": "シングルモルト ミニボトル",
+      "desc": "50ml",
+      "price": 2600,
+      "icon": "spirit"
+    },
+    {
+      "id": "s-gin",
+      "cat": "spirits",
+      "name": "ジン＆トニック セット",
+      "desc": "ジン 50ml＋トニック",
+      "price": 1800,
+      "icon": "spirit"
+    },
+    {
+      "id": "b-premium",
+      "cat": "beer",
+      "name": "プレミアムビール",
+      "desc": "350ml",
+      "price": 550,
+      "icon": "can"
+    },
+    {
+      "id": "b-craft",
+      "cat": "beer",
+      "name": "クラフトビール ペールエール",
+      "desc": "350ml",
+      "price": 700,
+      "icon": "can"
+    },
+    {
+      "id": "d-cola",
+      "cat": "soft",
+      "name": "コーラ",
+      "desc": "350ml",
+      "price": 400,
+      "icon": "can"
+    },
+    {
+      "id": "d-ginger",
+      "cat": "soft",
+      "name": "ジンジャーエール",
+      "desc": "350ml",
+      "price": 400,
+      "icon": "can"
+    },
+    {
+      "id": "d-orange",
+      "cat": "soft",
+      "name": "オレンジジュース",
+      "desc": "200ml",
+      "price": 500,
+      "icon": "bottle"
+    },
+    {
+      "id": "f-nuts",
+      "cat": "snacks",
+      "name": "ミックスナッツ",
+      "desc": "ロースト · 無塩",
+      "price": 800,
+      "icon": "bowl"
+    },
+    {
+      "id": "f-cheese",
+      "cat": "snacks",
+      "name": "チーズの盛り合わせ",
+      "desc": "3種",
+      "price": 1800,
+      "icon": "bowl"
+    },
+    {
+      "id": "f-choco",
+      "cat": "snacks",
+      "name": "ショコラ",
+      "desc": "6粒",
+      "price": 1200,
+      "icon": "bowl"
+    }
+  ],
+  "alcohol": [
+    "champagne",
+    "wine",
+    "spirits",
+    "beer"
+  ]
+}
