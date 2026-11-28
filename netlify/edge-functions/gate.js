@@ -33,7 +33,16 @@ function gatePage(error) {
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>902</title>
+<title>NA 902</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NA 902">
+<meta property="og:title" content="NA 902">
+<meta property="og:description" content="Nishi-Azabu, Tokyo — by invitation only">
+<meta property="og:image" content="https://na902.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://na902.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Nishi-Azabu, Tokyo — by invitation only">
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -72,6 +81,9 @@ export default async (request, context) => {
   if (!pass) return new Response("SITE_PASSCODE is not set", { status: 500 });
 
   const url = new URL(request.url);
+
+  // リンクを共有したときのプレビュー画像は、パスコードなしで見せる
+  if (url.pathname === "/og.jpg") return context.next();
 
   // 管理者ページは、別の管理者パスワードで守る（netlify/functions/admin.mjs）
   if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return context.next();
