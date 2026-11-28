@@ -225,10 +225,50 @@ body:not(.en) .ed .tx h3{font-size:clamp(23px,5.4vw,36px);line-height:1.5}
 .pbar span.go{background:#EDE6DA;color:var(--night);font-family:var(--sans);font-size:10px;letter-spacing:.24em;padding:12px 14px 12px calc(14px + .24em)}
 #toast{position:fixed;left:50%;top:calc(var(--hd) + 14px);transform:translateX(-50%);background:var(--night);color:#EDE6DA;padding:14px 22px;font-size:12.5px;letter-spacing:.08em;opacity:0;transition:.3s;z-index:70;white-space:nowrap;pointer-events:none}
 #toast.on{opacity:1}
+
+/* refined typography */
+.jp{font-size:13.5px;line-height:2.05;letter-spacing:.05em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+body:not(.en) h2,body:not(.en) h3{font-family:var(--jp);font-weight:400;letter-spacing:.08em}
+.page{padding:calc(var(--hd) + 72px) 0 140px}
+.sec-top{text-align:center;margin-bottom:56px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.sec-top h2{margin:18px auto 22px}
+body:not(.en) .sec-top h2{font-size:clamp(24px,6vw,36px);line-height:1.6}
+.sec-top .jp{max-width:26em;margin:0 auto}
+.note{text-align:center}
+/* gatherings: quieter rows */
+.ev{grid-template-columns:58px minmax(0,1fr);gap:22px;padding:34px 0}
+.ev:first-child{border-top:0}
+.ev .d b{font-size:32px}
+.ev .d span{font-size:9.5px}
+.ev h3{font-size:22px;margin:0 0 6px}
+body:not(.en) .ev h3{font-family:var(--serif);letter-spacing:.01em}
+.ev .meta{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+.seats{display:block;height:1px;background:var(--line);margin:16px 0 8px;position:relative}
+.seats i{display:none}
+.seats b{position:absolute;left:0;top:0;height:1px;background:var(--ink)}
+.mini{border:0;padding:0;min-height:44px;gap:12px;background:none!important;color:var(--ink)!important}
+.mini:after{content:"";width:32px;height:1px;background:currentColor;transition:width .4s}
+.mini:hover:after{width:52px}
+.mini.on{color:var(--bronze)!important}
+/* hero reveal after the passcode */
+.hero{background:#000}
+.hero:before{z-index:1}
+.hero>*:not(.hero-img){z-index:2}
+.hero-img{position:absolute;inset:0;background:url(img/night.jpg) 62% 58%/cover}
+.veil{position:fixed;inset:0;z-index:100;background:#000;pointer-events:none;opacity:0;visibility:hidden}
+.arrive .veil{visibility:visible;animation:veil 1.6s ease .1s both}
+.arrive .hero-img{animation:reveal 3.4s cubic-bezier(.22,.61,.25,1) both}
+.arrive .hd{animation:rise 1.2s ease 1.7s both}
+.arrive .hero-cap{animation:rise 1.4s ease 2.3s both}
+.arrive .cue{animation:rise 1s ease 2.9s both,cue 2.8s ease-in-out 3.9s infinite}
+@keyframes veil{from{opacity:1}to{opacity:0}}
+@keyframes reveal{0%{opacity:0;transform:scale(1.07);filter:blur(10px) brightness(.35)}45%{opacity:1}100%{opacity:1;transform:scale(1);filter:blur(0) brightness(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="arrive">
+<div class="veil" id="veil"></div>
 
 <header class="hd" id="hd">
   <button class="hd-menu" onclick="menu(1)" aria-label="Menu"><i></i><span>Menu</span></button>
@@ -244,14 +284,15 @@ body:not(.en) .ed .tx h3{font-size:clamp(23px,5.4vw,36px);line-height:1.5}
 <!-- HOME -->
 <section class="view on" id="home">
   <div class="hero">
-    <div class="cap">Nishi-Azabu · Tokyo</div>
+    <div class="hero-img"></div>
+    <div class="cap hero-cap">Nishi-Azabu · Tokyo</div>
     <div class="cue"></div>
   </div>
 
   <div class="intro"><div class="wrap">
     <div class="cap">By invitation</div>
     <h2><span class="ja">西麻布の上に、<br>紹介でしか開かない一室。</span><span class="en">A private residence above Nishi-Azabu, opened only by introduction.</span></h2>
-    <p class="jp"><span class="ja">東京タワーと六本木ヒルズを望むメゾネット。<br>信頼でつながる方だけが集い、味わい、滞在する場所です。</span><span class="en">A maisonette facing Tokyo Tower and Roppongi Hills —<br>a place to gather, taste and stay, among those connected by trust.</span></p>
+    <p class="jp"><span class="ja">東京タワーと六本木ヒルズを望むメゾネット。<br>信頼でつながる方だけが<br>集い、味わい、滞在する場所。</span><span class="en">A maisonette facing Tokyo Tower and Roppongi Hills —<br>a place to gather, taste and stay, among those connected by trust.</span></p>
   </div></div>
 
   <div class="wrap">
@@ -260,7 +301,7 @@ body:not(.en) .ed .tx h3{font-size:clamp(23px,5.4vw,36px);line-height:1.5}
       <div class="tx">
         <div class="cap">I — Gatherings</div>
         <h3><span class="ja">十脚の椅子と、<br>一夜限りの会。</span><span class="en">Ten chairs.<br>One evening.</span></h3>
-        <p class="jp"><span class="ja">ワインとウイスキーを、造り手の話とともに。<br>ご紹介と信頼を重ねた方だけの、完全クローズドの夜です。</span><span class="en">Wine and whisky, with the stories of those who make them.<br>A fully private evening, by introduction alone.</span></p>
+        <p class="jp"><span class="ja">ワインとウイスキーを、造り手の話とともに。<br>最大10名、ご紹介の方だけの<br>完全クローズドの夜。</span><span class="en">Wine and whisky, with the stories of those who make them.<br>A fully private evening, by introduction alone.</span></p>
         <button class="lk" onclick="go('gather')"><span class="ja">予定を見る</span><span class="en">View the calendar</span></button>
       </div>
     </article>
@@ -325,15 +366,15 @@ body:not(.en) .ed .tx h3{font-size:clamp(23px,5.4vw,36px);line-height:1.5}
 
 <!-- GATHERINGS -->
 <section class="view" id="gather"><div class="page"><div class="narrow">
-  <div class="sec-top"><div class="cap">I · Gatherings</div><h2>Ten chairs.<br>One evening.</h2>
-  <p class="jp"><span class="ja">一夜限り、10名さまから。<br>ご紹介と信頼を重ねた方だけの、完全クローズドの会です。</span><span class="en">One night only, from ten guests.<br>A fully private gathering, by introduction and trust alone.</span></p></div>
+  <div class="sec-top"><div class="cap">I — Gatherings</div><h2><span class="ja">十脚の椅子と、<br>一夜限りの会。</span><span class="en">Ten chairs.<br>One evening.</span></h2>
+  <p class="jp"><span class="ja">一夜限り、最大10名。<br>ご紹介と信頼を重ねた方だけの、<br>完全クローズドの会。</span><span class="en">One night only, ten guests at most.<br>A fully private gathering, by introduction and trust alone.</span></p></div>
   <div style="margin-top:30px" id="evList"></div>
-  <p class="note"><span class="ja">※ 最少催行10名。人数に満たない場合は前日18時までにご連絡のうえ、参加費は全額返金いたします。</span><span class="en">* A minimum of 10 guests is required. If this is not met, we will let you know by 6 pm the day before and refund your fee in full.</span></p>
+  <p class="note"><span class="ja">定員は各回最大10名。先着順にて承り、定員に達し次第締め切ります。</span><span class="en">Each gathering seats ten at most, on a first-come basis.</span></p>
 </div></div></section>
 
 <!-- STAY -->
 <section class="view" id="stay"><div class="page"><div class="narrow">
-  <div class="sec-top"><div class="cap">II · Stay</div><h2>The city,<br>to yourself.</h2>
+  <div class="sec-top"><div class="cap">II — Stay</div><h2><span class="ja">街の夜を、<br>ひとり占めに。</span><span class="en">The city,<br>to yourself.</span></h2>
   <p class="jp"><span class="ja">お部屋まるごと貸切。<br>ベッドメイキング・アメニティ込み。連泊ほど一泊あたりがやさしくなります。</span><span class="en">The entire residence, yours alone.<br>Bed linen and amenities included. The longer you stay, the gentler the nightly rate.</span></p></div>
   <div style="margin-top:28px">
     <div class="cal-h"><button onclick="mv(-1)">‹</button><span id="calT"></span><button onclick="mv(1)">›</button></div>
@@ -356,7 +397,7 @@ body:not(.en) .ed .tx h3{font-size:clamp(23px,5.4vw,36px);line-height:1.5}
 
 <!-- CELLAR -->
 <section class="view" id="cellar"><div class="page"><div class="narrow">
-  <div class="sec-top"><div class="cap">III · The Cellar</div><h2>Only here.<br>Only now.</h2>
+  <div class="sec-top"><div class="cap">III — The Cellar</div><h2><span class="ja">ここでしか、<br>いましか。</span><span class="en">Only here.<br>Only now.</span></h2>
   <p class="jp"><span class="ja">オーナーが探し当てた、ここでしか手に入らない一本と一品。<br>会の当日のお受け取り、またはご自宅へお届けします。</span><span class="en">Bottles and objects sought out by the owner, found nowhere else.<br>Collect them at a gathering, or have them delivered home.</span></p></div>
   <div style="margin-top:28px" id="prodList"></div>
   <p class="note"><span class="ja">※ 商品名・価格はサンプルです。</span><span class="en">* Product names and prices are samples.</span></p>
@@ -386,7 +427,7 @@ body:not(.en) .ed .tx h3{font-size:clamp(23px,5.4vw,36px);line-height:1.5}
   <input type="hidden" name="form-name" value="request"><input type="hidden" name="lang" value="ja">
   <input type="hidden" name="items"><input type="hidden" name="total"><input type="hidden" name="payment">
   <p style="display:none"><label>Leave empty <input name="bot-field"></label></p>
-  <div class="sec-top"><div class="cap" style="cursor:pointer" onclick="go('pass')">← Your Pass</div><h2>Guest<br>Details.</h2>
+  <div class="sec-top"><div class="cap" style="cursor:pointer" onclick="go('pass')">← Your Pass</div><h2><span class="ja">ご予約者の<br>情報</span><span class="en">Guest<br>details.</span></h2>
   <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
   <p class="jp"><span class="ja">ご予約の確定と、当日のご案内のために必要な情報をご記入ください。</span><span class="en">Please share the details we need to confirm your reservation and welcome you on the day.</span></p></div>
 
@@ -479,8 +520,8 @@ function pbarState(){const cur=(document.querySelector('.view.on')||{}).id;const
 const W=['SUN','MON','TUE','WED','THU','FRI','SAT'],M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 function renderEv(){$('evList').innerHTML=EVENTS.map((e,i)=>`<div class="ev"><div class="d"><span>${M[e.d.getMonth()]}</span><b>${e.d.getDate()}</b><span>${W[e.d.getDay()]}</span></div>
 <div><h3>${e.t}</h3><div class="meta">${e.h} · ${yen(e.p)} ${T('/ 名','per guest')}</div>
-<div class="seats">${Array.from({length:e.cap},(_,k)=>`<i class="${k<e.taken?'t':''}"></i>`).join('')}</div>
-<div class="meta">${T(`残り ${e.cap-e.taken} 席`,`${e.cap-e.taken} seats left`)}</div><button class="mini" onclick="addEv(${i},this)">Request a Seat</button></div></div>`).join('')}
+<div class="seats"><b style="width:${Math.round(e.taken/e.cap*100)}%"></b></div>
+<div class="meta">${T(`残り ${e.cap-e.taken} 席 / 定員 ${e.cap} 名`,`${e.cap-e.taken} of ${e.cap} seats left`)}</div><button class="mini" onclick="addEv(${i},this)">Request a Seat</button></div></div>`).join('')}
 renderEv();
 function addEv(i,b){const e=EVENTS[i];cart.push({n:e.t,s:`${e.d.getMonth()+1}/${e.d.getDate()} · ${T('1 名','1 guest')}`,p:e.p});b.classList.add('on');b.textContent='Requested';badge();toast(T('Gathering をパスに追加しました','Added to your Pass'))}
 // products
@@ -543,6 +584,7 @@ function setLang(l){LANG=l;document.documentElement.lang=l;document.body.classLi
  try{localStorage.setItem('na902-lang',l)}catch(_){}
  renderEv();renderProd();upd();cal();renderCart();pbarState()}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setTimeout(()=>document.body.classList.remove('arrive'),4200);
 setLang((()=>{try{const s=localStorage.getItem('na902-lang');if(s)return s}catch(_){}return (navigator.language||'ja').toLowerCase().startsWith('ja')?'ja':'en'})());
 </script>
 

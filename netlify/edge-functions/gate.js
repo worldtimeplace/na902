@@ -51,6 +51,7 @@ input:focus{border-color:#6b5a38}
 input::placeholder{color:#3a3a3a;font-size:10px;letter-spacing:.45em}
 p{height:16px;margin-top:18px;font-family:"Tenor Sans",Arial,sans-serif;font-size:10px;letter-spacing:.3em;color:#7a6440;text-align:center}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+body.leaving .mark,body.leaving form,body.leaving p{opacity:0;transition:opacity .7s ease}
 @media(prefers-reduced-motion:reduce){.mark,form,.mark .x{animation:none}.mark .x{opacity:0;max-width:0;letter-spacing:0}}
 </style></head><body class="${error ? "again" : ""}">
 <div class="mark" aria-label="NA 902"><span>N</span><span class="x">I</span><span class="x">S</span><span class="x">H</span><span class="x">I</span><span class="x">&nbsp;</span><span>A</span><span class="x">Z</span><span class="x">A</span><span class="x">B</span><span class="x">U</span><span>&nbsp;</span><span>9</span><span>0</span><span>2</span></div>
@@ -58,6 +59,7 @@ p{height:16px;margin-top:18px;font-family:"Tenor Sans",Arial,sans-serif;font-siz
 <input name="p" type="password" placeholder="PASSCODE" aria-label="Passcode" autocomplete="current-password" enterkeyhint="go" autofocus>
 </form>
 <p>${error ? "INCORRECT" : ""}</p>
+<script>document.querySelector("form").addEventListener("submit",function(e){var f=this;if(!f.p.value)return;e.preventDefault();document.body.classList.add("leaving");setTimeout(function(){f.submit()},700)});</script>
 </body></html>`;
   return new Response(html, {
     status: error ? 401 : 200,

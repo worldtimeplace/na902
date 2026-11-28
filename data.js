@@ -7,9 +7,9 @@
 */
 window.R902 = {
   events: [
-    { date: "2026-12-11", t: "Burgundy Evening",              h: "19:30–22:30", p: 15000, taken: 4, cap: 12 },
-    { date: "2026-12-18", t: "Champagne before Christmas",    h: "20:00–23:00", p: 12000, taken: 2, cap: 14 },
-    { date: "2027-01-14", t: "Whisky Night — Islay & Speyside", h: "20:00–23:00", p: 12000, taken: 0, cap: 12 }
+    { date: "2026-12-11", t: "Burgundy Evening",              h: "19:30–22:30", p: 15000, taken: 4, cap: 10 },
+    { date: "2026-12-18", t: "Champagne before Christmas",    h: "20:00–23:00", p: 12000, taken: 2, cap: 10 },
+    { date: "2027-01-14", t: "Whisky Night — Islay & Speyside", h: "20:00–23:00", p: 12000, taken: 0, cap: 10 }
   ],
   booked: ["2026-12-24", "2026-12-25"],
   products: [
