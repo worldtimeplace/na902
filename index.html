@@ -29,7 +29,6 @@ body.en .ja,body:not(.en) .en{display:none!important}
 .cap{font-family:var(--sans);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);line-height:1.6}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:.01em}
 h2{font-size:clamp(30px,6.4vw,50px);line-height:1.18;margin:14px 0 22px;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-body:not(.en) h2{font-size:clamp(25px,5.6vw,42px);line-height:1.5}
 .jp{font-family:var(--jp);font-size:14.5px;line-height:2.1;letter-spacing:.06em;color:var(--soft)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(24px,6vw,64px)}
 .narrow{max-width:640px;margin:0 auto;padding:0 clamp(24px,6vw,40px)}
@@ -101,7 +100,6 @@ body:not(.en) h2{font-size:clamp(25px,5.6vw,42px);line-height:1.5}
 .ed .ph.still img{height:78%;width:auto;mix-blend-mode:multiply}
 .ed .tx{padding:0 4px}
 .ed .tx h3{font-size:clamp(28px,5.6vw,42px);line-height:1.18;margin:12px 0 16px;word-break:keep-all;overflow-wrap:anywhere}
-body:not(.en) .ed .tx h3{font-size:clamp(23px,5.4vw,36px);line-height:1.5}
 .ed .tx .jp{margin-bottom:12px}
 @media(min-width:900px){
  .ed{grid-template-columns:7fr 5fr;gap:clamp(48px,7vw,110px);align-items:center}
@@ -228,11 +226,9 @@ body:not(.en) .ed .tx h3{font-size:clamp(23px,5.4vw,36px);line-height:1.5}
 
 /* refined typography */
 .jp{font-size:13.5px;line-height:2.05;letter-spacing:.05em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
-body:not(.en) h2,body:not(.en) h3{font-family:var(--jp);font-weight:400;letter-spacing:.08em}
 .page{padding:calc(var(--hd) + 72px) 0 140px}
 .sec-top{text-align:center;margin-bottom:56px;padding-bottom:44px;border-bottom:1px solid var(--line)}
 .sec-top h2{margin:18px auto 22px}
-body:not(.en) .sec-top h2{font-size:clamp(24px,6vw,36px);line-height:1.6}
 .sec-top .jp{max-width:26em;margin:0 auto}
 .note{text-align:center}
 /* gatherings: quieter rows */
@@ -264,6 +260,37 @@ body:not(.en) .ev h3{font-family:var(--serif);letter-spacing:.01em}
 @keyframes veil{from{opacity:1}to{opacity:0}}
 @keyframes reveal{0%{opacity:0;transform:scale(1.07);filter:blur(10px) brightness(.35)}45%{opacity:1}100%{opacity:1;transform:scale(1);filter:blur(0) brightness(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* compact rhythm */
+h2{font-size:clamp(30px,7.4vw,44px);margin:8px 0 14px}
+.intro{padding:64px 0 52px}
+.ed{gap:20px;padding-bottom:60px}
+.ed .tx h3{font-size:clamp(28px,6.6vw,38px);margin:6px 0 10px}
+.ed .tx .jp{margin-bottom:4px}
+.lk{padding:10px 0}
+.cellarline{padding:28px 0;margin-bottom:60px;gap:6px}
+.res{padding-bottom:60px}
+.facts{margin-top:18px}
+.strip{margin-top:24px}
+.member{padding:64px 0}
+.steps3{margin-top:30px}
+.steps3 div{padding:20px 16px}
+.page{padding:calc(var(--hd) + 36px) 0 110px}
+.sec-top{margin-bottom:0;padding-bottom:26px}
+.sec-top h2{margin:6px auto 10px}
+.ev{padding:22px 0;gap:18px}
+.ev:first-child{border-top:0}
+.ev h3{margin:0 0 4px}
+.ev .meta{margin-bottom:4px}
+.seats{margin:10px 0 6px}
+.mini{min-height:40px;margin-top:2px}
+.note{margin-top:16px}
+#evList,#prodList{margin-top:0!important}
+.rate{margin:22px 0}
+.field{padding:14px 0 10px}
+.total{margin:18px 0}
+.card{margin-bottom:24px}
+.subh{margin:32px 0 4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -291,7 +318,7 @@ body:not(.en) .ev h3{font-family:var(--serif);letter-spacing:.01em}
 
   <div class="intro"><div class="wrap">
     <div class="cap">By invitation</div>
-    <h2><span class="ja">西麻布の上に、<br>紹介でしか開かない一室。</span><span class="en">A private residence above Nishi-Azabu, opened only by introduction.</span></h2>
+    <h2>A private residence<br>in Nishi-Azabu</h2>
     <p class="jp"><span class="ja">東京タワーと六本木ヒルズを望むメゾネット。<br>信頼でつながる方だけが<br>集い、味わい、滞在する場所。</span><span class="en">A maisonette facing Tokyo Tower and Roppongi Hills —<br>a place to gather, taste and stay, among those connected by trust.</span></p>
   </div></div>
 
@@ -299,39 +326,38 @@ body:not(.en) .ev h3{font-family:var(--serif);letter-spacing:.01em}
     <article class="ed">
       <div class="ph" style="background-image:url(img/evening.jpg);background-position:50% 70%"></div>
       <div class="tx">
-        <div class="cap">I — Gatherings</div>
-        <h3><span class="ja">十脚の椅子と、<br>一夜限りの会。</span><span class="en">Ten chairs.<br>One evening.</span></h3>
-        <p class="jp"><span class="ja">ワインとウイスキーを、造り手の話とともに。<br>最大10名、ご紹介の方だけの<br>完全クローズドの夜。</span><span class="en">Wine and whisky, with the stories of those who make them.<br>A fully private evening, by introduction alone.</span></p>
+        <div class="cap">01</div>
+        <h3>Gatherings</h3>
+        <p class="jp"><span class="ja">ワインとウイスキーのテイスティング。<br>最大10名、ご紹介の方のみ。</span><span class="en">Wine and whisky tastings.<br>Ten guests at most, by introduction only.</span></p>
         <button class="lk" onclick="go('gather')"><span class="ja">予定を見る</span><span class="en">View the calendar</span></button>
       </div>
     </article>
     <article class="ed rev">
       <div class="ph" style="background-image:url(img/stairs.jpg)"></div>
       <div class="tx">
-        <div class="cap">II — Stay</div>
-        <h3><span class="ja">街のいちばん静かな夜を、<br>ひとり占めに。</span><span class="en">The city,<br>to yourself.</span></h3>
-        <p class="jp"><span class="ja">お部屋まるごとの貸切。打ちっぱなしのコンクリート、<br>螺旋階段、窓いっぱいの東京タワー。</span><span class="en">The entire residence, privately. Raw concrete,<br>a spiral staircase, and Tokyo Tower filling the window.</span></p>
+        <div class="cap">02</div>
+        <h3>Stay</h3>
+        <p class="jp"><span class="ja">お部屋まるごとの貸切。<br>東京タワーを望む、メゾネットの一室。</span><span class="en">The entire residence, privately.<br>A maisonette facing Tokyo Tower.</span></p>
         <button class="lk" onclick="go('stay')"><span class="ja">空室を見る</span><span class="en">Check availability</span></button>
       </div>
     </article>
     <article class="ed">
       <div class="ph still"><img src="img/menu/bollinger-rose-750.jpg" alt="Bollinger Rosé"></div>
       <div class="tx">
-        <div class="cap">IV — In-Room Bar</div>
-        <h3><span class="ja">冷蔵庫には、<br>選び抜いた一本を。</span><span class="en">A refrigerator<br>kept like a cellar.</span></h3>
-        <p class="jp"><span class="ja">ボランジェをはじめ、ご滞在中に開けたい一本と、<br>ささやかなおつまみを。お部屋からそのままご注文いただけます。</span><span class="en">Bollinger and a few chosen bottles,<br>with small bites — ordered from the room itself.</span></p>
+        <div class="cap">04</div>
+        <h3>In-Room Bar</h3>
+        <p class="jp"><span class="ja">ボランジェをはじめとするお飲み物と、おつまみ。<br>お部屋からご注文いただけます。</span><span class="en">Bollinger, selected drinks and small bites,<br>ordered from the room.</span></p>
         <button class="lk" onclick="location.href='in-room.html'"><span class="ja">メニューを見る</span><span class="en">See the menu</span></button>
       </div>
     </article>
     <div class="cellarline">
-      <div><div class="cap">III — The Cellar</div><h3 style="margin-top:10px">Only here. Only now.</h3></div>
-      <p class="jp"><span class="ja">オーナーが探し当てた、ここでしか手に入らない一本と一品。</span><span class="en">Bottles and objects sought out by the owner, found nowhere else.</span></p>
+      <div><div class="cap">03</div><h3 style="margin-top:6px">The Cellar</h3></div>
+      <p class="jp"><span class="ja">NA 902 限定のお酒と品々。</span><span class="en">Bottles and objects available only at NA 902.</span></p>
       <button class="lk" onclick="go('cellar')"><span class="ja">セラーへ</span><span class="en">Enter the Cellar</span></button>
     </div>
 
     <section class="res">
-      <div class="cap">The Residence</div>
-      <h2 style="max-width:12em">Concrete, glass<br>&amp; the night sky.</h2>
+      <h2>The Residence</h2>
       <div class="facts">
         <div><span class="cap">Layout</span><b>Maisonette</b></div>
         <div><span class="cap">Living</span><b><span class="ja">15.5 畳 + 11.3 畳</span><span class="en">approx. 25 m² + 18 m²</span></b></div>
@@ -351,9 +377,8 @@ body:not(.en) .ev h3{font-family:var(--serif);letter-spacing:.01em}
 
   <section class="member">
     <div class="wrap">
-      <div class="cap">Membership</div>
-      <h2><span class="ja">会員の資格は、<br>紹介によってのみ。</span><span class="en">Membership is extended<br>by introduction alone.</span></h2>
-      <p class="jp"><span class="ja">広告も、一般の募集もいたしません。<br>この扉の向こうにいるのは、誰かが信頼して紹介した方だけです。</span><span class="en">There is no advertising and no open application.<br>Everyone behind this door was introduced by someone who trusted them.</span></p>
+      <h2>Membership</h2>
+      <p class="jp"><span class="ja">会員のご紹介によってのみ、ご利用いただけます。<br>一般の募集はおこなっておりません。</span><span class="en">Access is by member introduction only.<br>There is no open application.</span></p>
       <div class="steps3">
         <div><span class="n">01</span><b>Introduction</b><p><span class="ja">会員からのご紹介</span><span class="en">An introduction from a member</span></p></div>
         <div><span class="n">02</span><b>Invitation</b><p><span class="ja">はじめての会へのご招待</span><span class="en">An invitation to a first gathering</span></p></div>
@@ -366,17 +391,17 @@ body:not(.en) .ev h3{font-family:var(--serif);letter-spacing:.01em}
 
 <!-- GATHERINGS -->
 <section class="view" id="gather"><div class="page"><div class="narrow">
-  <div class="sec-top"><div class="cap">I — Gatherings</div><h2><span class="ja">十脚の椅子と、<br>一夜限りの会。</span><span class="en">Ten chairs.<br>One evening.</span></h2>
-  <p class="jp"><span class="ja">一夜限り、最大10名。<br>ご紹介と信頼を重ねた方だけの、<br>完全クローズドの会。</span><span class="en">One night only, ten guests at most.<br>A fully private gathering, by introduction and trust alone.</span></p></div>
-  <div style="margin-top:30px" id="evList"></div>
+  <div class="sec-top"><div class="cap">01</div><h2>Gatherings</h2>
+  <p class="jp"><span class="ja">ワインとウイスキーのテイスティング。<br>各回最大10名、ご紹介の方のみ。</span><span class="en">Wine and whisky tastings.<br>Ten guests at most, by introduction only.</span></p></div>
+  <div id="evList"></div>
   <p class="note"><span class="ja">定員は各回最大10名。先着順にて承り、定員に達し次第締め切ります。</span><span class="en">Each gathering seats ten at most, on a first-come basis.</span></p>
 </div></div></section>
 
 <!-- STAY -->
 <section class="view" id="stay"><div class="page"><div class="narrow">
-  <div class="sec-top"><div class="cap">II — Stay</div><h2><span class="ja">街の夜を、<br>ひとり占めに。</span><span class="en">The city,<br>to yourself.</span></h2>
-  <p class="jp"><span class="ja">お部屋まるごと貸切。<br>ベッドメイキング・アメニティ込み。連泊ほど一泊あたりがやさしくなります。</span><span class="en">The entire residence, yours alone.<br>Bed linen and amenities included. The longer you stay, the gentler the nightly rate.</span></p></div>
-  <div style="margin-top:28px">
+  <div class="sec-top"><div class="cap">02</div><h2>Stay</h2>
+  <p class="jp"><span class="ja">お部屋まるごとの貸切。ベッドメイキング・アメニティ込み。<br>連泊割引がございます。</span><span class="en">The entire residence, privately. Linen and amenities included.<br>Reduced rates for longer stays.</span></p></div>
+  <div style="margin-top:18px">
     <div class="cal-h"><button onclick="mv(-1)">‹</button><span id="calT"></span><button onclick="mv(1)">›</button></div>
     <div class="cal" id="cal"></div>
     <div class="legend"><span><i></i><span class="ja">Gathering の夜</span><span class="en">Gathering night</span></span><span style="text-decoration:line-through">12</span> <span class="ja">ご予約済</span><span class="en">Booked</span></div>
@@ -397,15 +422,15 @@ body:not(.en) .ev h3{font-family:var(--serif);letter-spacing:.01em}
 
 <!-- CELLAR -->
 <section class="view" id="cellar"><div class="page"><div class="narrow">
-  <div class="sec-top"><div class="cap">III — The Cellar</div><h2><span class="ja">ここでしか、<br>いましか。</span><span class="en">Only here.<br>Only now.</span></h2>
-  <p class="jp"><span class="ja">オーナーが探し当てた、ここでしか手に入らない一本と一品。<br>会の当日のお受け取り、またはご自宅へお届けします。</span><span class="en">Bottles and objects sought out by the owner, found nowhere else.<br>Collect them at a gathering, or have them delivered home.</span></p></div>
-  <div style="margin-top:28px" id="prodList"></div>
+  <div class="sec-top"><div class="cap">03</div><h2>The Cellar</h2>
+  <p class="jp"><span class="ja">NA 902 限定のお酒と品々。<br>会の当日のお受け取り、またはご配送にて。</span><span class="en">Bottles and objects available only at NA 902.<br>Collect at a gathering, or have them delivered.</span></p></div>
+  <div id="prodList"></div>
   <p class="note"><span class="ja">※ 商品名・価格はサンプルです。</span><span class="en">* Product names and prices are samples.</span></p>
 </div></div></section>
 
 <!-- PASS -->
 <section class="view" id="pass"><div class="page"><div class="narrow">
-  <div class="sec-top"><div class="cap">Your Pass</div><h2><span class="ja">ご予約の内容</span><span class="en">Your selection</span></h2></div>
+  <div class="sec-top"><h2>Your Pass</h2><p class="jp"><span class="ja">ご予約の内容</span><span class="en">Your selection</span></p></div>
   <div class="card"><div class="cap">Member</div><h3>Welcome back.</h3><div class="cap">NA 902 · Nishi-Azabu · By invitation</div></div>
     <div id="cart" style="margin-top:10px"></div>
   <div class="total"><span class="cap">Total <span class="ja">(税込)</span><span class="en">(tax incl.)</span></span><b id="cartTotal">¥0</b></div>
@@ -427,7 +452,7 @@ body:not(.en) .ev h3{font-family:var(--serif);letter-spacing:.01em}
   <input type="hidden" name="form-name" value="request"><input type="hidden" name="lang" value="ja">
   <input type="hidden" name="items"><input type="hidden" name="total"><input type="hidden" name="payment">
   <p style="display:none"><label>Leave empty <input name="bot-field"></label></p>
-  <div class="sec-top"><div class="cap" style="cursor:pointer" onclick="go('pass')">← Your Pass</div><h2><span class="ja">ご予約者の<br>情報</span><span class="en">Guest<br>details.</span></h2>
+  <div class="sec-top"><div class="cap" style="cursor:pointer" onclick="go('pass')">← Your Pass</div><h2>Guest Details</h2>
   <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
   <p class="jp"><span class="ja">ご予約の確定と、当日のご案内のために必要な情報をご記入ください。</span><span class="en">Please share the details we need to confirm your reservation and welcome you on the day.</span></p></div>
 
@@ -525,7 +550,7 @@ function renderEv(){$('evList').innerHTML=EVENTS.map((e,i)=>`<div class="ev"><di
 renderEv();
 function addEv(i,b){const e=EVENTS[i];cart.push({n:e.t,s:`${e.d.getMonth()+1}/${e.d.getDate()} · ${T('1 名','1 guest')}`,p:e.p});b.classList.add('on');b.textContent='Requested';badge();toast(T('Gathering をパスに追加しました','Added to your Pass'))}
 // products
-function renderProd(){$('prodList').innerHTML=PRODUCTS.map((p,i)=>`<div class="prod"><div class="img" style="background:${p.c}"><span>ROOM 902</span></div><div><span class="excl">ONLY AT 902</span><h3>${p.n}</h3><div class="meta" style="font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:6px">${T(p.s,p.s_en||p.s)}</div><div class="p">${yen(p.p)}</div><button class="mini" onclick="addP(${i})">Add to Pass</button></div></div>`).join('')}
+function renderProd(){$('prodList').innerHTML=PRODUCTS.map((p,i)=>`<div class="prod"><div class="img" style="background:${p.c}"><span>NA 902</span></div><div><span class="excl">ONLY AT NA 902</span><h3>${p.n}</h3><div class="meta" style="font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:6px">${T(p.s,p.s_en||p.s)}</div><div class="p">${yen(p.p)}</div><button class="mini" onclick="addP(${i})">Add to Pass</button></div></div>`).join('')}
 renderProd();
 function addP(i){const p=PRODUCTS[i];cart.push({n:p.n,s:T('1 点','1 item'),p:p.p});badge();toast(T('セラーの品をパスに追加しました','Added to your Pass'))}
 // calendar
