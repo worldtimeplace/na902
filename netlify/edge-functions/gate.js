@@ -1,19 +1,31 @@
 // room902 — パスコードの入口（Netlify Edge Function）
 // パスコードは Netlify の環境変数 SITE_PASSCODE に設定します（コードには書きません）。
 // パスコードを変えると、それまでに入室した全員が自動的にログアウトされます。
+// ブラウザを閉じるか、15分操作がないと、もう一度パスコードが必要になります。
 
 const COOKIE = "r902_pass";
-const DAYS = 30; // 一度入れば何日間有効か
+const IDLE_MIN = 15; // 何もしないまま、この分数が過ぎたら再びパスコードを求める
 
-async function tokenFor(pass) {
-  const data = new TextEncoder().encode("room902:" + pass);
+// ブラウザを閉じると消える「セッションCookie」に、最後に操作した時刻と署名を入れる
+async function sign(pass, ts) {
+  const data = new TextEncoder().encode(`room902:${pass}:${ts}`);
   const hash = await crypto.subtle.digest("SHA-256", data);
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-
-function hasCookie(request, value) {
+async function issue(pass) {
+  const ts = Math.floor(Date.now() / 1000);
+  return `${COOKIE}=${ts}.${await sign(pass, ts)}; Path=/; HttpOnly; Secure; SameSite=Lax`;
+}
+async function valid(request, pass) {
   const raw = request.headers.get("cookie") || "";
-  return raw.split(/;\s*/).includes(`${COOKIE}=${value}`);
+  const hit = raw.split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`));
+  if (!hit) return false;
+  const [tsStr, sig] = hit.slice(COOKIE.length + 1).split(".");
+  const ts = parseInt(tsStr, 10);
+  if (!ts || !sig) return false;
+  const age = Math.floor(Date.now() / 1000) - ts;
+  if (age < 0 || age > IDLE_MIN * 60) return false;
+  return sig === (await sign(pass, ts));
 }
 
 function gatePage(error) {
@@ -58,7 +70,6 @@ export default async (request, context) => {
   if (!pass) return new Response("SITE_PASSCODE is not set", { status: 500 });
 
   const url = new URL(request.url);
-  const token = await tokenFor(pass);
 
   if (url.pathname === "/__exit") {
     return new Response(null, {
@@ -74,7 +85,7 @@ export default async (request, context) => {
         status: 303,
         headers: {
           location: "/",
-          "set-cookie": `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${DAYS * 86400}`,
+          "set-cookie": await issue(pass),
         },
       });
     }
@@ -82,6 +93,12 @@ export default async (request, context) => {
     return gatePage(true);
   }
 
-  if (hasCookie(request, token)) return context.next();
+  if (await valid(request, pass)) {
+    const res = await context.next();
+    const out = new Response(res.body, res);
+    out.headers.append("set-cookie", await issue(pass)); // 操作するたびに15分を延長
+    out.headers.set("cache-control", "private, no-store");
+    return out;
+  }
   return gatePage(false);
 };
