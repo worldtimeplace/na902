@@ -1,40 +1,47 @@
 {
-  "note": "room902 In-Room Bar のメニュー。price は税込の円。0 は無料。id は変えないでください（注文の照合に使います）。以下はサンプルです。",
+  "note": "room902 In-Room Bar のメニュー。price は税込の円。0 は無料。id は変えないでください（注文の照合に使います）。name_en / desc_en は英語表示用。以下はサンプルです。",
   "categories": [
     {
       "id": "welcome",
       "label": "Welcome",
-      "jp": "ウェルカム（無料）"
+      "jp": "ウェルカム（無料）",
+      "en": "Welcome (complimentary)"
     },
     {
       "id": "champagne",
       "label": "Champagne",
-      "jp": "シャンパーニュ"
+      "jp": "シャンパーニュ",
+      "en": "Champagne"
     },
     {
       "id": "wine",
       "label": "Wine",
-      "jp": "ワイン"
+      "jp": "ワイン",
+      "en": "Wine"
     },
     {
       "id": "spirits",
       "label": "Spirits",
-      "jp": "スピリッツ"
+      "jp": "スピリッツ",
+      "en": "Spirits"
     },
     {
       "id": "beer",
       "label": "Beer",
-      "jp": "ビール"
+      "jp": "ビール",
+      "en": "Beer"
     },
     {
       "id": "soft",
       "label": "Soft Drinks",
-      "jp": "ソフトドリンク"
+      "jp": "ソフトドリンク",
+      "en": "Soft Drinks"
     },
     {
       "id": "snacks",
       "label": "Bites",
-      "jp": "おつまみ"
+      "jp": "おつまみ",
+      "en": "Bites"
     }
   ],
   "items": [
@@ -44,7 +51,9 @@
       "name": "ミネラルウォーター",
       "desc": "500ml",
       "price": 0,
-      "icon": "bottle"
+      "icon": "bottle",
+      "name_en": "Mineral water",
+      "desc_en": "500ml"
     },
     {
       "id": "w-spark",
@@ -52,7 +61,9 @@
       "name": "スパークリングウォーター",
       "desc": "500ml",
       "price": 0,
-      "icon": "bottle"
+      "icon": "bottle",
+      "name_en": "Sparkling water",
+      "desc_en": "500ml"
     },
     {
       "id": "w-coffee",
@@ -60,7 +71,9 @@
       "name": "コーヒー（カプセル）",
       "desc": "お部屋のマシンで",
       "price": 0,
-      "icon": "cup"
+      "icon": "cup",
+      "name_en": "Coffee (capsule)",
+      "desc_en": "For the in-room machine"
     },
     {
       "id": "c-half",
@@ -70,7 +83,9 @@
       "price": 12000,
       "icon": "champagne",
       "img": "img/menu/bollinger-sc-375.jpg",
-      "small": true
+      "small": true,
+      "name_en": "Bollinger Special Cuvée, half bottle",
+      "desc_en": "375ml · Brut"
     },
     {
       "id": "c-brut",
@@ -79,7 +94,9 @@
       "desc": "750ml · Brut",
       "price": 24000,
       "icon": "champagne",
-      "img": "img/menu/bollinger-sc-750.jpg"
+      "img": "img/menu/bollinger-sc-750.jpg",
+      "name_en": "Bollinger Special Cuvée",
+      "desc_en": "750ml · Brut"
     },
     {
       "id": "c-rose",
@@ -88,7 +105,9 @@
       "desc": "750ml · Brut Rosé",
       "price": 30000,
       "icon": "champagne",
-      "img": "img/menu/bollinger-rose-750.jpg"
+      "img": "img/menu/bollinger-rose-750.jpg",
+      "name_en": "Bollinger Rosé",
+      "desc_en": "750ml · Brut Rosé"
     },
     {
       "id": "v-white",
@@ -96,7 +115,9 @@
       "name": "シャルドネ",
       "desc": "白 · 750ml",
       "price": 8800,
-      "icon": "wine"
+      "icon": "wine",
+      "name_en": "Chardonnay",
+      "desc_en": "White · 750ml"
     },
     {
       "id": "v-pinot",
@@ -104,7 +125,9 @@
       "name": "ピノ・ノワール",
       "desc": "赤 · 750ml",
       "price": 12000,
-      "icon": "wine"
+      "icon": "wine",
+      "name_en": "Pinot Noir",
+      "desc_en": "Red · 750ml"
     },
     {
       "id": "v-cab",
@@ -112,7 +135,9 @@
       "name": "カベルネ・ソーヴィニヨン",
       "desc": "赤 · 750ml",
       "price": 9800,
-      "icon": "wine"
+      "icon": "wine",
+      "name_en": "Cabernet Sauvignon",
+      "desc_en": "Red · 750ml"
     },
     {
       "id": "s-malt",
@@ -120,7 +145,9 @@
       "name": "シングルモルト ミニボトル",
       "desc": "50ml",
       "price": 2600,
-      "icon": "spirit"
+      "icon": "spirit",
+      "name_en": "Single malt, miniature",
+      "desc_en": "50ml"
     },
     {
       "id": "s-gin",
@@ -128,7 +155,9 @@
       "name": "ジン＆トニック セット",
       "desc": "ジン 50ml＋トニック",
       "price": 1800,
-      "icon": "spirit"
+      "icon": "spirit",
+      "name_en": "Gin & tonic set",
+      "desc_en": "Gin 50ml + tonic"
     },
     {
       "id": "b-premium",
@@ -136,7 +165,9 @@
       "name": "プレミアムビール",
       "desc": "350ml",
       "price": 550,
-      "icon": "can"
+      "icon": "can",
+      "name_en": "Premium beer",
+      "desc_en": "350ml"
     },
     {
       "id": "b-craft",
@@ -144,7 +175,9 @@
       "name": "クラフトビール ペールエール",
       "desc": "350ml",
       "price": 700,
-      "icon": "can"
+      "icon": "can",
+      "name_en": "Craft pale ale",
+      "desc_en": "350ml"
     },
     {
       "id": "d-cola",
@@ -152,7 +185,9 @@
       "name": "コーラ",
       "desc": "350ml",
       "price": 400,
-      "icon": "can"
+      "icon": "can",
+      "name_en": "Cola",
+      "desc_en": "350ml"
     },
     {
       "id": "d-ginger",
@@ -160,7 +195,9 @@
       "name": "ジンジャーエール",
       "desc": "350ml",
       "price": 400,
-      "icon": "can"
+      "icon": "can",
+      "name_en": "Ginger ale",
+      "desc_en": "350ml"
     },
     {
       "id": "d-orange",
@@ -168,7 +205,9 @@
       "name": "オレンジジュース",
       "desc": "200ml",
       "price": 500,
-      "icon": "bottle"
+      "icon": "bottle",
+      "name_en": "Orange juice",
+      "desc_en": "200ml"
     },
     {
       "id": "f-nuts",
@@ -176,7 +215,9 @@
       "name": "ミックスナッツ",
       "desc": "ロースト · 無塩",
       "price": 800,
-      "icon": "bowl"
+      "icon": "bowl",
+      "name_en": "Mixed nuts",
+      "desc_en": "Roasted · unsalted"
     },
     {
       "id": "f-cheese",
@@ -184,7 +225,9 @@
       "name": "チーズの盛り合わせ",
       "desc": "3種",
       "price": 1800,
-      "icon": "bowl"
+      "icon": "bowl",
+      "name_en": "Cheese selection",
+      "desc_en": "Three kinds"
     },
     {
       "id": "f-choco",
@@ -192,7 +235,9 @@
       "name": "ショコラ",
       "desc": "6粒",
       "price": 1200,
-      "icon": "bowl"
+      "icon": "bowl",
+      "name_en": "Chocolates",
+      "desc_en": "Six pieces"
     }
   ],
   "alcohol": [

@@ -141,6 +141,10 @@ h2{font-size:38px;line-height:1.1;margin:6px 0 18px}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .done{text-align:center;padding:90px 0 40px}
 .done .seal2{font-family:var(--serif);font-size:72px;color:var(--gold)}
+body.en .ja,body:not(.en) .en{display:none!important}
+.lang{position:fixed;top:14px;right:14px;z-index:30;display:flex;gap:2px;mix-blend-mode:difference}
+.lang button{background:none;border:0;color:#fff;font-family:var(--sans);font-size:10px;letter-spacing:.24em;padding:10px 8px;opacity:.45;cursor:pointer}
+.lang button.on{opacity:1}
 /* tab bar */
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(237,232,223,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding:0 0 env(safe-area-inset-bottom);z-index:20}
 nav a{flex:1;text-transform:uppercase;text-align:center;padding:22px 0 26px;font-size:10px;letter-spacing:.28em;color:var(--mute);cursor:pointer;position:relative}
@@ -168,13 +172,13 @@ nav .badge{position:absolute;top:14px;right:16%;background:var(--gold);color:#ff
   <div class="lead">
     <div class="cap">Welcome</div>
     <p class="q">Tokyo Tower on one side,<br>Roppongi Hills on the other.</p>
-    <p class="jp">信頼でつながる方だけが扉を開けられる、<br>西麻布の小さなメゾネット。<br>ウイスキーやワインを味わう夜、<br>そして街を見下ろす一夜の滞在を。</p>
+    <p class="jp"><span class="ja">信頼でつながる方だけが扉を開けられる、<br>西麻布の小さなメゾネット。<br>ウイスキーやワインを味わう夜、<br>そして街を見下ろす一夜の滞在を。</span><span class="en">A small maisonette in Nishi-Azabu,<br>opened only to those connected by trust.<br>Evenings of whisky and wine,<br>and nights above the city.</span></p>
   </div>
   <div class="three">
-    <div class="pillar" onclick="go('gather')"><span class="n">I</span><div><b>Gatherings</b><small>ワイン・ウイスキーのテイスティング</small></div><span class="ar">→</span></div>
-    <div class="pillar" onclick="go('stay')"><span class="n">II</span><div><b>Stay</b><small>貸切でのご滞在</small></div><span class="ar">→</span></div>
-    <div class="pillar" onclick="go('cellar')"><span class="n">III</span><div><b>The Cellar</b><small>ここでしか手に入らないもの</small></div><span class="ar">→</span></div>
-    <div class="pillar" onclick="location.href='in-room.html'"><span class="n">IV</span><div><b>In-Room Bar</b><small>ご滞在中のお飲み物・おつまみ</small></div><span class="ar">→</span></div>
+    <div class="pillar" onclick="go('gather')"><span class="n">I</span><div><b>Gatherings</b><small><span class="ja">ワイン・ウイスキーのテイスティング</span><span class="en">Wine &amp; whisky tastings</span></small></div><span class="ar">→</span></div>
+    <div class="pillar" onclick="go('stay')"><span class="n">II</span><div><b>Stay</b><small><span class="ja">貸切でのご滞在</span><span class="en">The whole residence, privately</span></small></div><span class="ar">→</span></div>
+    <div class="pillar" onclick="go('cellar')"><span class="n">III</span><div><b>The Cellar</b><small><span class="ja">ここでしか手に入らないもの</span><span class="en">Found only here</span></small></div><span class="ar">→</span></div>
+    <div class="pillar" onclick="location.href='in-room.html'"><span class="n">IV</span><div><b>In-Room Bar</b><small><span class="ja">ご滞在中のお飲み物・おつまみ</span><span class="en">Drinks &amp; bites during your stay</span></small></div><span class="ar">→</span></div>
   </div>
   <div class="cap" style="margin-top:46px">The Room</div>
   <h2>Concrete, glass<br>&amp; the night sky.</h2>
@@ -187,50 +191,50 @@ nav .badge{position:absolute;top:14px;right:16%;background:var(--gold);color:#ff
   </div>
   <div class="facts">
     <div><span class="cap">Layout</span><b>Maisonette</b></div>
-    <div><span class="cap">Living</span><b>15.5 畳 + 11.3 畳</b></div>
+    <div><span class="cap">Living</span><b><span class="ja">15.5 畳 + 11.3 畳</span><span class="en">approx. 25 m² + 18 m²</span></b></div>
     <div><span class="cap">Terrace</span><b>2 Balconies</b></div>
     <div><span class="cap">View</span><b>Tokyo Tower</b></div>
   </div>
-  <p class="jp" style="text-align:center">住所・入室方法はご予約確定後、<br>パスにのみお知らせいたします。</p>
+  <p class="jp" style="text-align:center"><span class="ja">住所・入室方法はご予約確定後、<br>パスにのみお知らせいたします。</span><span class="en">The address and entry details are shared<br>only once your reservation is confirmed.</span></p>
 </section>
 
 <!-- GATHERINGS -->
 <section class="view" id="gather">
   <div class="sec-top"><div class="cap">I · Gatherings</div><h2>Ten chairs.<br>One evening.</h2>
-  <p class="jp">一夜限り、10名さまから。<br>ご紹介と信頼を重ねた方だけの、完全クローズドの会です。</p></div>
+  <p class="jp"><span class="ja">一夜限り、10名さまから。<br>ご紹介と信頼を重ねた方だけの、完全クローズドの会です。</span><span class="en">One night only, from ten guests.<br>A fully private gathering, by introduction and trust alone.</span></p></div>
   <div style="margin-top:30px" id="evList"></div>
-  <p class="note">※ 最少催行10名。人数に満たない場合は前日18時までにご連絡のうえ、参加費は全額返金いたします。</p>
+  <p class="note"><span class="ja">※ 最少催行10名。人数に満たない場合は前日18時までにご連絡のうえ、参加費は全額返金いたします。</span><span class="en">* A minimum of 10 guests is required. If this is not met, we will let you know by 6 pm the day before and refund your fee in full.</span></p>
 </section>
 
 <!-- STAY -->
 <section class="view" id="stay">
   <div class="sec-top"><div class="cap">II · Stay</div><h2>The city,<br>to yourself.</h2>
-  <p class="jp">お部屋まるごと貸切。<br>ベッドメイキング・アメニティ込み。連泊ほど一泊あたりがやさしくなります。</p></div>
+  <p class="jp"><span class="ja">お部屋まるごと貸切。<br>ベッドメイキング・アメニティ込み。連泊ほど一泊あたりがやさしくなります。</span><span class="en">The entire residence, yours alone.<br>Bed linen and amenities included. The longer you stay, the gentler the nightly rate.</span></p></div>
   <div style="margin-top:28px">
     <div class="cal-h"><button onclick="mv(-1)">‹</button><span id="calT"></span><button onclick="mv(1)">›</button></div>
     <div class="cal" id="cal"></div>
-    <div class="legend"><span><i></i>Gathering の夜</span><span style="text-decoration:line-through">12</span> ご予約済</div>
+    <div class="legend"><span><i></i><span class="ja">Gathering の夜</span><span class="en">Gathering night</span></span><span style="text-decoration:line-through">12</span> <span class="ja">ご予約済</span><span class="en">Booked</span></div>
   </div>
-  <div class="field"><label class="cap">Check-in</label><div class="v" id="ci">— 日付を選択</div></div>
+  <div class="field"><label class="cap">Check-in</label><div class="v" id="ci">—</div></div>
   <div class="field"><label class="cap">Check-out</label><div class="v" id="co">—</div></div>
   <div class="field"><label class="cap">Guests</label><select id="gs"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
   <div class="rate">
-    <div><span>1 泊</span><b>¥100,000</b></div>
-    <div><span>2 泊〜 / 1泊あたり</span><b>¥90,000</b></div>
-    <div><span>3 泊〜 / 1泊あたり</span><b>¥80,000</b></div>
-    <div><span>7 泊〜 / 1泊あたり</span><b>¥70,000</b></div>
+    <div><span><span class="ja">1 泊</span><span class="en">1 night</span></span><b>¥100,000</b></div>
+    <div><span><span class="ja">2 泊〜 / 1泊あたり</span><span class="en">2+ nights / per night</span></span><b>¥90,000</b></div>
+    <div><span><span class="ja">3 泊〜 / 1泊あたり</span><span class="en">3+ nights / per night</span></span><b>¥80,000</b></div>
+    <div><span><span class="ja">7 泊〜 / 1泊あたり</span><span class="en">7+ nights / per night</span></span><b>¥70,000</b></div>
   </div>
   <div class="total"><span class="cap" id="nights">0 Nights</span><b id="stayTotal">¥0</b></div>
   <button class="btn fill" onclick="addStay()">Reserve the Room</button>
-  <p class="note">※ Gathering 開催日の夜はご宿泊をお受けしておりません。<br>※ チェックイン 16:00 / チェックアウト 11:00</p>
+  <p class="note"><span class="ja">※ Gathering 開催日の夜はご宿泊をお受けしておりません。<br>※ チェックイン 16:00 / チェックアウト 11:00</span><span class="en">* Stays are not available on Gathering nights.<br>* Check-in 4:00 pm / Check-out 11:00 am</span></p>
 </section>
 
 <!-- CELLAR -->
 <section class="view" id="cellar">
   <div class="sec-top"><div class="cap">III · The Cellar</div><h2>Only here.<br>Only now.</h2>
-  <p class="jp">オーナーが探し当てた、ここでしか手に入らない一本と一品。<br>会の当日のお受け取り、またはご自宅へお届けします。</p></div>
+  <p class="jp"><span class="ja">オーナーが探し当てた、ここでしか手に入らない一本と一品。<br>会の当日のお受け取り、またはご自宅へお届けします。</span><span class="en">Bottles and objects sought out by the owner, found nowhere else.<br>Collect them at a gathering, or have them delivered home.</span></p></div>
   <div style="margin-top:28px" id="prodList"></div>
-  <p class="note">※ 商品名・価格はサンプルです。</p>
+  <p class="note"><span class="ja">※ 商品名・価格はサンプルです。</span><span class="en">* Product names and prices are samples.</span></p>
 </section>
 
 <!-- PASS -->
@@ -239,15 +243,15 @@ nav .badge{position:absolute;top:14px;right:16%;background:var(--gold);color:#ff
   <div class="card"><div class="cap">Member</div><h3>Welcome back.</h3><div class="cap">room902 · Nishi-Azabu · By invitation</div></div>
   <div class="cap">Your Selection</div>
   <div id="cart" style="margin-top:10px"></div>
-  <div class="total"><span class="cap">Total (税込)</span><b id="cartTotal">¥0</b></div>
+  <div class="total"><span class="cap">Total <span class="ja">(税込)</span><span class="en">(tax incl.)</span></span><b id="cartTotal">¥0</b></div>
   <div class="cap">Payment</div>
   <div class="pay" id="pay">
-    <label class="on"><input type="radio" name="pm" value="クレジットカード" checked>クレジットカード<span style="margin-left:auto;font-size:10px;color:var(--mute)">VISA · MASTER · AMEX</span></label>
-    <label><input type="radio" name="pm" value="銀行振込">銀行振込（3営業日以内）</label>
-    <label><input type="radio" name="pm" value="当日払い">当日お支払い（Gathering のみ）</label>
+    <label class="on"><input type="radio" name="pm" value="クレジットカード" checked><span class="ja">クレジットカード</span><span class="en">Credit card</span><span style="margin-left:auto;font-size:10px;color:var(--mute)">VISA · MASTER · AMEX</span></label>
+    <label><input type="radio" name="pm" value="銀行振込"><span class="ja">銀行振込（3営業日以内）</span><span class="en">Bank transfer (within 3 business days)</span></label>
+    <label><input type="radio" name="pm" value="当日払い"><span class="ja">当日お支払い（Gathering のみ）</span><span class="en">Pay on the day (Gatherings only)</span></label>
   </div>
   <button class="btn fill" onclick="checkout()">Continue — Guest Details</button>
-  <p class="note">カード決済は、ご予約確定後にお送りする決済リンク（Stripe）から行います。本サイトでカード番号をお預かりすることはありません。<br>銀行振込の場合は、確定のご連絡とともに振込先をお知らせします。</p>
+  <p class="note"><span class="ja">カード決済は、ご予約確定後にお送りする決済リンク（Stripe）から行います。本サイトでカード番号をお預かりすることはありません。<br>銀行振込の場合は、確定のご連絡とともに振込先をお知らせします。</span><span class="en">Card payments are made through a secure Stripe link sent after your reservation is confirmed. We never hold card numbers on this site.<br>For bank transfers, account details are sent with your confirmation.</span></p>
   <p class="note" style="margin-top:22px"><a href="/__exit" style="color:var(--gold);letter-spacing:.2em">SIGN OUT</a></p>
 </section>
 
@@ -255,42 +259,42 @@ nav .badge{position:absolute;top:14px;right:16%;background:var(--gold);color:#ff
 <!-- GUEST DETAILS & CONSENT -->
 <section class="view" id="guest">
 <form id="reqForm" name="request" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="event.preventDefault();submitReq()">
-  <input type="hidden" name="form-name" value="request">
+  <input type="hidden" name="form-name" value="request"><input type="hidden" name="lang" value="ja">
   <input type="hidden" name="items"><input type="hidden" name="total"><input type="hidden" name="payment">
   <p style="display:none"><label>Leave empty <input name="bot-field"></label></p>
   <div class="sec-top"><div class="cap" style="cursor:pointer" onclick="go('pass')">← Your Pass</div><h2>Guest<br>Details.</h2>
   <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
-  <p class="jp">ご予約の確定と、当日のご案内のために必要な情報をご記入ください。</p></div>
+  <p class="jp"><span class="ja">ご予約の確定と、当日のご案内のために必要な情報をご記入ください。</span><span class="en">Please share the details we need to confirm your reservation and welcome you on the day.</span></p></div>
 
-  <div class="cap subh">I · ご予約者さま</div>
+  <div class="cap subh">I · <span class="ja">ご予約者さま</span><span class="en">Guest</span></div>
   <div class="row2">
-    <div class="fi" data-req><label>お名前<em>必須</em></label><input name="name" autocomplete="name" placeholder="山田 太郎"></div>
-    <div class="fi" data-req><label>フリガナ<em>必須</em></label><input name="kana" placeholder="ヤマダ タロウ"></div>
+    <div class="fi" data-req><label><span class="ja">お名前</span><span class="en">Full name</span><em><span class="ja">必須</span><span class="en">Required</span></em></label><input name="name" autocomplete="name" placeholder="山田 太郎" data-ph-en="Taro Yamada"></div>
+    <div class="fi" data-req><label><span class="ja">フリガナ</span><span class="en">Name reading</span><em><span class="ja">必須</span><span class="en">Japanese only</span></em></label><input name="kana" placeholder="ヤマダ タロウ" data-ph-en="—"></div>
   </div>
   <div class="fi"><label>Name (Roman)</label><input name="name_roman" placeholder="Taro Yamada"></div>
-  <div class="fi" data-req><label>メールアドレス<em>必須</em></label><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
-  <div class="fi" data-req><label>携帯電話<em>必須</em></label><input name="tel" type="tel" autocomplete="tel" placeholder="090-0000-0000"></div>
-  <div class="fi" data-req><label>ご紹介者さま<em>必須</em></label><input name="referrer" placeholder="招待コード または ご紹介者のお名前"></div>
+  <div class="fi" data-req><label><span class="ja">メールアドレス</span><span class="en">Email</span><em><span class="ja">必須</span><span class="en">Required</span></em></label><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+  <div class="fi" data-req><label><span class="ja">携帯電話</span><span class="en">Mobile</span><em><span class="ja">必須</span><span class="en">Required</span></em></label><input name="tel" type="tel" autocomplete="tel" placeholder="090-0000-0000" data-ph-en="+81 90 0000 0000"></div>
+  <div class="fi" data-req><label><span class="ja">ご紹介者さま</span><span class="en">Introduced by</span><em><span class="ja">必須</span><span class="en">Required</span></em></label><input name="referrer" placeholder="招待コード または ご紹介者のお名前" data-ph-en="Invitation code or name of your introducer"></div>
 
   <div id="stayBlock">
-  <div class="cap subh">II · ご宿泊の方のみ（宿泊者名簿）</div>
-  <p class="note" style="margin-top:4px">法令により、ご宿泊の全員分の記載とチェックイン時の本人確認が必要です。</p>
-  <div class="fi" data-sreq><label>ご住所<em>宿泊時必須</em></label><input name="address" autocomplete="street-address" placeholder="〒 都道府県・市区町村・番地"></div>
-  <div class="fi" data-sreq><label>ご職業<em>宿泊時必須</em></label><input name="occupation"></div>
-  <div class="fi"><label>同伴者さまのお名前</label><textarea name="companions" placeholder="お一人ずつ改行してご記入ください"></textarea></div>
+  <div class="cap subh">II · <span class="ja">ご宿泊の方のみ（宿泊者名簿）</span><span class="en">For stays only (guest register)</span></div>
+  <p class="note" style="margin-top:4px"><span class="ja">法令により、ご宿泊の全員分の記載とチェックイン時の本人確認が必要です。</span><span class="en">By law, every staying guest must be registered and show identification at check-in.</span></p>
+  <div class="fi" data-sreq><label><span class="ja">ご住所</span><span class="en">Address</span><em><span class="ja">宿泊時必須</span><span class="en">Required for stays</span></em></label><input name="address" autocomplete="street-address" placeholder="〒 都道府県・市区町村・番地" data-ph-en="Street, city, country"></div>
+  <div class="fi" data-sreq><label><span class="ja">ご職業</span><span class="en">Occupation</span><em><span class="ja">宿泊時必須</span><span class="en">Required for stays</span></em></label><input name="occupation"></div>
+  <div class="fi"><label><span class="ja">同伴者さまのお名前</span><span class="en">Accompanying guests</span></label><textarea name="companions" placeholder="お一人ずつ改行してご記入ください" data-ph-en="One name per line"></textarea></div>
   <div class="row2">
-    <div class="fi"><label>国籍<em>海外居住の方</em></label><input name="nationality"></div>
-    <div class="fi"><label>旅券番号<em>海外居住の方</em></label><input name="passport_no"></div>
+    <div class="fi"><label><span class="ja">国籍</span><span class="en">Nationality</span><em><span class="ja">海外居住の方</span><span class="en">Overseas residents</span></em></label><input name="nationality"></div>
+    <div class="fi"><label><span class="ja">旅券番号</span><span class="en">Passport no.</span><em><span class="ja">海外居住の方</span><span class="en">Overseas residents</span></em></label><input name="passport_no"></div>
   </div>
-  <div class="fi"><label>到着予定時刻</label><select name="arrival"><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00 以降</option></select></div>
+  <div class="fi"><label><span class="ja">到着予定時刻</span><span class="en">Expected arrival</span></label><select name="arrival"><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option value="20:00 以降">20:00+</option></select></div>
   </div>
 
-  <div class="cap subh">III · その他</div>
-  <div class="fi"><label>食物アレルギー・苦手なもの</label><textarea name="allergies" placeholder="ご記入いただいた内容は当日のご用意にのみ使用します"></textarea></div>
-  <div class="fi"><label>ご要望・お祝いの用途など</label><textarea name="requests"></textarea></div>
+  <div class="cap subh">III · <span class="ja">その他</span><span class="en">Other</span></div>
+  <div class="fi"><label><span class="ja">食物アレルギー・苦手なもの</span><span class="en">Allergies &amp; dislikes</span></label><textarea name="allergies" placeholder="ご記入いただいた内容は当日のご用意にのみ使用します" data-ph-en="Used only to prepare for your visit"></textarea></div>
+  <div class="fi"><label><span class="ja">ご要望・お祝いの用途など</span><span class="en">Requests or occasions</span></label><textarea name="requests"></textarea></div>
 
-  <div class="cap subh">IV · 個人情報の取り扱いについて</div>
-  <div class="policy">
+  <div class="cap subh">IV · <span class="ja">個人情報の取り扱いについて</span><span class="en">Privacy notice</span></div>
+  <div class="policy"><div class="ja">
     <h4>1. 取得する情報</h4>お名前、フリガナ、連絡先（メールアドレス・電話番号）、ご紹介者、ご宿泊の場合はご住所・ご職業・同伴者さまのお名前、海外居住の方は国籍・旅券番号、ならびにご記入いただいたアレルギー・ご要望。
     <h4>2. 利用目的</h4>(1) ご予約の確認・確定・変更のご連絡 (2) ご来訪・ご宿泊当日のご案内と入室方法のお知らせ (3) 法令に基づく宿泊者名簿の作成と本人確認 (4) お食事・お飲み物のご用意 (5) 物販商品の発送 (6) ご同意いただいた場合に限り、今後の会やセラーのご案内。これ以外の目的には使用しません。
     <h4>3. 第三者への提供</h4>法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。ただし、決済処理のため決済代行会社に、商品発送のため配送業者に、フォームの受付・保管のためウェブサイトの運営基盤（Netlify, Inc.）に、必要な範囲で情報をお預けします。カード番号は決済代行会社の画面でのみ入力いただき、当方では保持しません。
@@ -298,27 +302,36 @@ nav .badge{position:absolute;top:14px;right:16%;background:var(--gold);color:#ff
     <h4>5. 開示・訂正・削除</h4>ご本人からのご請求があれば、ご本人確認のうえ、保有する情報の開示・訂正・利用停止・削除に応じます。
     <h4>6. 写真の撮影について</h4>会の様子を撮影・公開する場合は、事前にお声がけし、ご了承いただいた方のみ掲載します。
     <h4>7. お問い合わせ窓口</h4>room902 運営事務局（事業者名・所在地・連絡先を記載）<br>制定日：2026年◯月◯日
-  </div>
+  </div><div class="en">
+    <h4>1. Information we collect</h4>Your name, name reading, contact details (email and phone), introducer; for stays, your address, occupation and the names of accompanying guests; for overseas residents, nationality and passport number; and any allergies or requests you share.
+    <h4>2. How we use it</h4>(1) To confirm, finalise or change your reservation (2) To guide you on the day and share entry details (3) To keep the guest register and verify identity as required by law (4) To prepare food and drinks (5) To ship purchases (6) Only with your consent, to tell you about future gatherings and the Cellar. We use it for nothing else.
+    <h4>3. Sharing with third parties</h4>We do not share your information without consent, except where required by law. We share only what is necessary with our payment processor, shipping carriers, and our website platform (Netlify, Inc.) for receiving and storing forms. Card numbers are entered only on the payment processor's page and are never held by us.
+    <h4>4. Storage</h4>Access is restricted and information is deleted promptly once no longer needed. The guest register is kept for the legally required period (three years) and then deleted.
+    <h4>5. Access, correction, deletion</h4>On request and after verifying your identity, we will disclose, correct, stop using or delete the information we hold about you.
+    <h4>6. Photography</h4>If we photograph or share a gathering, we will ask beforehand and include only those who agree.
+    <h4>7. Contact</h4>room902 Office (operator name, address and contact to be added)<br>Effective: 2026
+  </div></div>
 
   <div style="margin-top:18px" id="chks">
-    <label class="chk"><input type="checkbox" name="agree_privacy" value="同意" data-req>上記「個人情報の取り扱いについて」を読み、内容に同意します。<span class="tag">必須</span></label>
-    <label class="chk"><input type="checkbox" name="agree_rules" value="同意" data-req><span>ハウスルール・キャンセルポリシーに同意します。<small>他のゲストの情報・会の内容を外部に公開しないことを含みます。</small></span><span class="tag">必須</span></label>
-    <label class="chk"><input type="checkbox" name="age20" value="確認" data-req>20歳以上であることを確認します。<span class="tag">必須</span></label>
-    <label class="chk" id="chkStay"><input type="checkbox" name="agree_register" value="同意"><span>宿泊者名簿への記載と、チェックイン時の本人確認書類のご提示に同意します。<small>ご宿泊を含むご予約の場合は必須です。</small></span><span class="tag">宿泊時必須</span></label>
-    <label class="chk"><input type="checkbox" name="newsletter" value="希望">今後の会やセラーのご案内をメールで受け取ります。<span class="tag opt">任意</span></label>
+    <label class="chk"><input type="checkbox" name="agree_privacy" value="同意" data-req><span><span class="ja">上記「個人情報の取り扱いについて」を読み、内容に同意します。</span><span class="en">I have read and agree to the privacy notice above.</span></span><span class="tag"><span class="ja">必須</span><span class="en">Required</span></span></label>
+    <label class="chk"><input type="checkbox" name="agree_rules" value="同意" data-req><span><span class="ja">ハウスルール・キャンセルポリシーに同意します。</span><span class="en">I agree to the house rules and cancellation policy.</span><small><span class="ja">他のゲストの情報・会の内容を外部に公開しないことを含みます。</span><span class="en">Including not sharing other guests’ details or what happens here.</span></small></span><span class="tag"><span class="ja">必須</span><span class="en">Required</span></span></label>
+    <label class="chk"><input type="checkbox" name="age20" value="確認" data-req><span><span class="ja">20歳以上であることを確認します。</span><span class="en">I confirm I am 20 or older.</span></span><span class="tag"><span class="ja">必須</span><span class="en">Required</span></span></label>
+    <label class="chk" id="chkStay"><input type="checkbox" name="agree_register" value="同意"><span><span class="ja">宿泊者名簿への記載と、チェックイン時の本人確認書類のご提示に同意します。</span><span class="en">I agree to be entered in the guest register and to show ID at check-in.</span><small><span class="ja">ご宿泊を含むご予約の場合は必須です。</span><span class="en">Required for reservations that include a stay.</span></small></span><span class="tag"><span class="ja">宿泊時必須</span><span class="en">Required for stays</span></span></label>
+    <label class="chk"><input type="checkbox" name="newsletter" value="希望"><span><span class="ja">今後の会やセラーのご案内をメールで受け取ります。</span><span class="en">Send me news of future gatherings and the Cellar by email.</span></span><span class="tag opt"><span class="ja">任意</span><span class="en">Optional</span></span></label>
   </div>
   <button type="submit" class="btn fill" id="sendBtn" style="margin-top:30px" disabled>Send Request</button>
-  <p class="note">送信後、内容を確認のうえ 24 時間以内にご連絡いたします。この時点ではご予約は確定していません。</p>
+  <p class="note"><span class="ja">送信後、内容を確認のうえ 24 時間以内にご連絡いたします。この時点ではご予約は確定していません。</span><span class="en">We will reply within 24 hours. Your reservation is not confirmed until then.</span></p>
 </form>
 </section>
 
 <section class="view" id="thanks">
   <div class="done"><div class="seal2">902</div><div class="cap" style="margin:18px 0 10px">Request received</div>
   <h2 style="font-size:32px">Thank you.</h2>
-  <p class="jp">リクエストを承りました。<br>内容を確認のうえ、24時間以内にご連絡いたします。<br>カード決済の方には決済リンクを、<br>銀行振込の方には振込先をお送りします。</p>
+  <p class="jp"><span class="ja">リクエストを承りました。<br>内容を確認のうえ、24時間以内にご連絡いたします。<br>カード決済の方には決済リンクを、<br>銀行振込の方には振込先をお送りします。</span><span class="en">Your request has been received.<br>We will be in touch within 24 hours,<br>with a payment link for cards<br>or account details for bank transfer.</span></p>
   <div class="rule"></div><button class="btn" onclick="go('home')">Back to Home</button></div>
 </section>
 
+<div class="lang" role="group" aria-label="Language"><button data-l="ja">JP</button><button data-l="en">EN</button></div>
 <nav>
   <a data-v="home" class="on">Home</a><a data-v="gather">Gather</a><a data-v="stay">Stay</a><a data-v="cellar">Cellar</a><a data-v="pass">Pass<span class="badge" id="badge"></span></a>
 </nav>
@@ -327,6 +340,7 @@ nav .badge{position:absolute;top:14px;right:16%;background:var(--gold);color:#ff
 <script src="data.js"></script>
 <script>
 const yen=n=>'¥'+n.toLocaleString('ja-JP');
+let LANG='ja';const T=(ja,en)=>LANG==='en'?en:ja;
 const D=window.R902||{events:[],booked:[],products:[]};
 const TODAY=(()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())})();
 const EVENTS=D.events.map(e=>({...e,d:new Date(e.date+'T00:00:00')})).filter(e=>e.d>=TODAY).sort((a,b)=>a.d-b.d);
@@ -340,16 +354,18 @@ function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle(
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>go(a.dataset.v));
 // events
 const W=['SUN','MON','TUE','WED','THU','FRI','SAT'],M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-$('evList').innerHTML=EVENTS.map((e,i)=>`<div class="ev"><div class="d"><span>${M[e.d.getMonth()]}</span><b>${e.d.getDate()}</b><span>${W[e.d.getDay()]}</span></div>
-<div><h3>${e.t}</h3><div class="meta">${e.h} · ${yen(e.p)} / 名</div>
+function renderEv(){$('evList').innerHTML=EVENTS.map((e,i)=>`<div class="ev"><div class="d"><span>${M[e.d.getMonth()]}</span><b>${e.d.getDate()}</b><span>${W[e.d.getDay()]}</span></div>
+<div><h3>${e.t}</h3><div class="meta">${e.h} · ${yen(e.p)} ${T('/ 名','per guest')}</div>
 <div class="seats">${Array.from({length:e.cap},(_,k)=>`<i class="${k<e.taken?'t':''}"></i>`).join('')}</div>
-<div class="meta">残り ${e.cap-e.taken} 席</div><button class="mini" onclick="addEv(${i},this)">Request a Seat</button></div></div>`).join('');
-function addEv(i,b){const e=EVENTS[i];cart.push({n:e.t,s:`${e.d.getMonth()+1}/${e.d.getDate()} · 1 名`,p:e.p});b.classList.add('on');b.textContent='Requested';badge();toast('Gathering をパスに追加しました')}
+<div class="meta">${T(`残り ${e.cap-e.taken} 席`,`${e.cap-e.taken} seats left`)}</div><button class="mini" onclick="addEv(${i},this)">Request a Seat</button></div></div>`).join('')}
+renderEv();
+function addEv(i,b){const e=EVENTS[i];cart.push({n:e.t,s:`${e.d.getMonth()+1}/${e.d.getDate()} · ${T('1 名','1 guest')}`,p:e.p});b.classList.add('on');b.textContent='Requested';badge();toast(T('Gathering をパスに追加しました','Added to your Pass'))}
 // products
-$('prodList').innerHTML=PRODUCTS.map((p,i)=>`<div class="prod"><div class="img" style="background:${p.c}"><span>ROOM 902</span></div><div><span class="excl">ONLY AT 902</span><h3>${p.n}</h3><div class="meta" style="font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:6px">${p.s}</div><div class="p">${yen(p.p)}</div><button class="mini" onclick="addP(${i})">Add to Pass</button></div></div>`).join('');
-function addP(i){const p=PRODUCTS[i];cart.push({n:p.n,s:'1 点',p:p.p});badge();toast('セラーの品をパスに追加しました')}
+function renderProd(){$('prodList').innerHTML=PRODUCTS.map((p,i)=>`<div class="prod"><div class="img" style="background:${p.c}"><span>ROOM 902</span></div><div><span class="excl">ONLY AT 902</span><h3>${p.n}</h3><div class="meta" style="font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:6px">${T(p.s,p.s_en||p.s)}</div><div class="p">${yen(p.p)}</div><button class="mini" onclick="addP(${i})">Add to Pass</button></div></div>`).join('')}
+renderProd();
+function addP(i){const p=PRODUCTS[i];cart.push({n:p.n,s:T('1 点','1 item'),p:p.p});badge();toast(T('セラーの品をパスに追加しました','Added to your Pass'))}
 // calendar
-let vm=new Date(2026,10,1),ci=null,co=null;
+let vm=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),ci=null,co=null;
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const isEv=d=>EVENTS.some(e=>key(e.d)===key(d));
 function mv(n){vm=new Date(vm.getFullYear(),vm.getMonth()+n,1);cal()}
@@ -364,39 +380,47 @@ function cal(){$('calT').textContent=vm.toLocaleString('en',{month:'long',year:'
  $('cal').innerHTML=h}
 function blocked(dt){return dt<TODAY||BOOKED.includes(key(dt))||isEv(dt)}
 function pick(d){const dt=new Date(vm.getFullYear(),vm.getMonth(),d);
- if(!ci||co){if(blocked(dt)){toast(isEv(dt)?'この夜は Gathering 開催日です':'この日はご予約いただけません');return}ci=dt;co=null}
- else if(dt<=ci){ci=dt}else{for(let x=new Date(ci);x<dt;x.setDate(x.getDate()+1)){if(blocked(x)){toast('期間内にご予約できない夜があります');return}}co=dt}
+ if(!ci||co){if(blocked(dt)){toast(isEv(dt)?T('この夜は Gathering 開催日です','A Gathering is held that night'):T('この日はご予約いただけません','This date is unavailable'));return}ci=dt;co=null}
+ else if(dt<=ci){ci=dt}else{for(let x=new Date(ci);x<dt;x.setDate(x.getDate()+1)){if(blocked(x)){toast(T('期間内にご予約できない夜があります','Some nights in this range are unavailable'));return}}co=dt}
  upd();cal()}
 function rate(n){return n>=7?70000:n>=3?80000:n>=2?90000:100000}
-function upd(){const f=d=>d?`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`:'—';
- $('ci').textContent=ci?f(ci):'— 日付を選択';$('co').textContent=f(co);
- const n=ci&&co?Math.round((co-ci)/864e5):0;$('nights').textContent=n+(n===1?' Night':' Nights')+(n?` · ${yen(rate(n))}/泊`:'');$('stayTotal').textContent=yen(n*rate(n))}
-function addStay(){if(!(ci&&co)){toast('チェックイン・アウト日を選択してください');return}const n=Math.round((co-ci)/864e5);
- cart.push({n:`Stay · ${n} 泊`,s:`${ci.getMonth()+1}/${ci.getDate()} – ${co.getMonth()+1}/${co.getDate()} · ${$('gs').value} 名`,p:n*rate(n)});badge();toast('ご滞在をパスに追加しました')}
+function upd(){const f=d=>d?(LANG==='en'?d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`):'—';
+ $('ci').textContent=ci?f(ci):T('— 日付を選択','— Select dates');$('co').textContent=f(co);
+ const n=ci&&co?Math.round((co-ci)/864e5):0;$('nights').textContent=n+(n===1?' Night':' Nights')+(n?` · ${yen(rate(n))}/${T('泊','night')}`:'');$('stayTotal').textContent=yen(n*rate(n))}
+function addStay(){if(!(ci&&co)){toast(T('チェックイン・アウト日を選択してください','Please select check-in and check-out dates'));return}const n=Math.round((co-ci)/864e5);
+ cart.push({n:`Stay · ${n} ${T('泊',n===1?'night':'nights')}`,s:`${ci.getMonth()+1}/${ci.getDate()} – ${co.getMonth()+1}/${co.getDate()} · ${$('gs').value} ${T('名','guests')}`,p:n*rate(n)});badge();toast(T('ご滞在をパスに追加しました','Stay added to your Pass'))}
 // cart
 function badge(){const b=$('badge');b.textContent=cart.length;b.style.display=cart.length?'block':'none'}
-function renderCart(){$('cart').innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><div><div style="font-family:var(--serif);font-size:17px">${c.n}</div><div style="font-size:11px;color:var(--mute);margin-top:4px">${c.s}</div></div><div style="text-align:right">${yen(c.p)}<div onclick="cart.splice(${i},1);badge();renderCart()" style="font-size:10px;color:var(--gold);margin-top:6px;cursor:pointer;letter-spacing:.2em">REMOVE</div></div></div>`).join(''):'<p class="jp" style="padding:18px 0;border-bottom:1px solid var(--line)">まだ何も選ばれていません。</p>';
+function renderCart(){$('cart').innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><div><div style="font-family:var(--serif);font-size:17px">${c.n}</div><div style="font-size:11px;color:var(--mute);margin-top:4px">${c.s}</div></div><div style="text-align:right">${yen(c.p)}<div onclick="cart.splice(${i},1);badge();renderCart()" style="font-size:10px;color:var(--gold);margin-top:6px;cursor:pointer;letter-spacing:.2em">REMOVE</div></div></div>`).join(''):`<p class="jp" style="padding:18px 0;border-bottom:1px solid var(--line)">${T('まだ何も選ばれていません。','Nothing selected yet.')}</p>`;
  $('cartTotal').textContent=yen(cart.reduce((a,c)=>a+c.p,0))}
 document.querySelectorAll('.pay label').forEach(l=>l.onclick=()=>{document.querySelectorAll('.pay label').forEach(x=>x.classList.remove('on'));l.classList.add('on')});
 function hasStay(){return cart.some(c=>c.n.startsWith('Stay'))}
-function checkout(){if(!cart.length){toast('パスに何も入っていません');return}
+function checkout(){if(!cart.length){toast(T('パスに何も入っていません','Your Pass is empty'));return}
  $('stayBlock').style.display=hasStay()?'block':'none';$('chkStay').style.display=hasStay()?'flex':'none';go('guest');chk()}
 function chk(){const boxes=[...document.querySelectorAll('#chks input[data-req]')];let ok=boxes.every(b=>b.checked);
  if(hasStay())ok=ok&&document.querySelector('#chkStay input').checked;$('sendBtn').disabled=!ok}
 document.querySelectorAll('#chks input').forEach(b=>b.onchange=chk);
 async function submitReq(){const f=$('reqForm');let bad=0;
- f.querySelectorAll('.fi[data-req]').forEach(x=>{const el=x.querySelector('input');const v=el.value.trim();const er=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));x.classList.toggle('err',er);bad+=er});
+ f.querySelectorAll('.fi[data-req]').forEach(x=>{const el=x.querySelector('input');if(LANG==='en'&&el.name==='kana'){x.classList.remove('err');return}const v=el.value.trim();const er=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));x.classList.toggle('err',er);bad+=er});
  if(hasStay())f.querySelectorAll('#stayBlock .fi[data-sreq]').forEach(x=>{const er=!x.querySelector('input').value.trim();x.classList.toggle('err',er);bad+=er});
- if(bad){toast('必須項目をご記入ください');return}
+ if(bad){toast(T('必須項目をご記入ください','Please complete the required fields'));return}
  f.items.value=cart.map(c=>`${c.n}（${c.s}）${yen(c.p)}`).join('\n');
  f.total.value=yen(cart.reduce((a,c)=>a+c.p,0));
  f.payment.value=(document.querySelector('input[name=pm]:checked')||{}).value||'';
  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
   if(!r.ok)throw 0;cart=[];badge();f.reset();go('thanks')}
- catch(_){toast('送信できませんでした。時間をおいて再度お試しください')}
+ catch(_){toast(T('送信できませんでした。時間をおいて再度お試しください','Could not send. Please try again shortly.'))}
  finally{btn.textContent='Send Request';chk()}}
 cal();
+function setLang(l){LANG=l;document.documentElement.lang=l;document.body.classList.toggle('en',l==='en');
+ document.querySelectorAll('[data-ph-en]').forEach(el=>{if(!el.dataset.phJa)el.dataset.phJa=el.placeholder;el.placeholder=l==='en'?el.dataset.phEn:el.dataset.phJa});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ const lf=document.querySelector('#reqForm [name=lang]');if(lf)lf.value=l;
+ try{localStorage.setItem('na902-lang',l)}catch(_){}
+ renderEv();renderProd();upd();cal();renderCart()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang((()=>{try{const s=localStorage.getItem('na902-lang');if(s)return s}catch(_){}return (navigator.language||'ja').toLowerCase().startsWith('ja')?'ja':'en'})());
 </script>
 </body>
 </html>

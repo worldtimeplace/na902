@@ -74,21 +74,23 @@ section.cat h2 small{font-family:var(--jp);font-size:13px;color:var(--mute);lett
 #toast{position:fixed;left:50%;top:22px;transform:translateX(-50%);background:var(--night);color:#EDE3CC;padding:13px 22px;font-size:13px;opacity:0;transition:.3s;z-index:40;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
 @media(max-width:520px){.item{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px}.ico{width:44px;height:44px}.photo{grid-template-columns:52px minmax(0,1fr)}.pic{width:52px;height:92px}.ico svg{width:26px;height:26px}.qty{grid-column:1/-1;justify-content:flex-end;margin-top:-6px}}
+body.en .ja,body:not(.en) .en{display:none!important}
+.lang{display:flex;gap:2px}.lang button{background:none;border:0;font-family:var(--sans);font-size:10px;letter-spacing:.24em;padding:10px 6px;color:var(--mute);cursor:pointer}.lang button.on{color:var(--ink)}
 .sample{font-size:11px;color:var(--mute);padding:30px 0 0}
 </style>
 </head>
 <body>
 <header class="wrap">
   <div><div class="cap">room902 · Nishi-Azabu</div><h1>In-Room Bar</h1></div>
-  <a href="/">← ROOM902</a>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><div class="lang"><button data-l="ja">JP</button><button data-l="en">EN</button></div><a href="/">← ROOM902</a></div>
 </header>
 <nav class="chips"><div class="wrap" id="chips"></div></nav>
 <main class="wrap" id="menu"></main>
-<div class="wrap"><p class="sample">表示の価格はすべて税込です。※ 現在のメニューはサンプルです。</p></div>
+<div class="wrap"><p class="sample"><span class="ja">表示の価格はすべて税込です。※ 現在のメニューはサンプルです。</span><span class="en">All prices include tax. * The current menu is a sample.</span></p></div>
 
 <div class="bar" id="bar"><div class="wrap">
   <div class="sum"><small id="cnt">0 ITEMS</small><span id="sum">¥0</span></div>
-  <button class="btn" onclick="openSheet()">ご注文へ</button>
+  <button class="btn" onclick="openSheet()"><span class="ja">ご注文へ</span><span class="en">Review order</span></button>
 </div></div>
 
 <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel" id="panel"></div></div>
@@ -113,14 +115,15 @@ const ICONS={
  bowl:'<path d="M5 15h24a12 12 0 0 1-24 0z"/><path d="M11 30h12"/><path d="M12 11c1-2 3-2 4 0M18 10c1-2 3-2 4 0"/>'
 };
 let M={categories:[],items:[],alcohol:[]};
+let LANG='ja';const T=(ja,en)=>LANG==='en'?en:ja;const NM=i=>T(i.name,i.name_en||i.name);
 const cart={};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
 function render(){
- $('chips').innerHTML=M.categories.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c.id}">${c.jp}</button>`).join('');
- $('menu').innerHTML=M.categories.map(c=>`<section class="cat" id="cat-${c.id}"><h2>${c.label}<small>${c.jp}</small></h2><div class="grid">${
-  M.items.filter(i=>i.cat===c.id).map(i=>`<div class="item${i.img?' photo':''}" id="it-${i.id}">${i.img?`<div class="pic${i.small?' sm':''}"><img src="${i.img}" alt="${i.name}" loading="lazy"></div>`:`<div class="ico"><svg viewBox="0 0 34 34">${ICONS[i.icon]||ICONS.bottle}</svg></div>`}
-  <div><b>${i.name}</b><div class="d">${i.desc||''}</div>${i.price?`<div class="p">${yen(i.price)}<small>（税込）</small></div>`:'<div class="p free">無料</div>'}</div>
-  <div class="qty"><button aria-label="減らす" data-id="${i.id}" data-d="-1" disabled>−</button><span id="q-${i.id}">0</span><button aria-label="増やす" data-id="${i.id}" data-d="1">+</button></div></div>`).join('')}</div></section>`).join('');
+ $('chips').innerHTML=M.categories.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c.id}">${T(c.jp,c.en||c.label)}</button>`).join('');
+ $('menu').innerHTML=M.categories.map(c=>`<section class="cat" id="cat-${c.id}"><h2>${c.label}${LANG==='en'?'':`<small>${c.jp}</small>`}</h2><div class="grid">${
+  M.items.filter(i=>i.cat===c.id).map(i=>`<div class="item${i.img?' photo':''}" id="it-${i.id}">${i.img?`<div class="pic${i.small?' sm':''}"><img src="${i.img}" alt="${NM(i)}" loading="lazy"></div>`:`<div class="ico"><svg viewBox="0 0 34 34">${ICONS[i.icon]||ICONS.bottle}</svg></div>`}
+  <div><b>${NM(i)}</b><div class="d">${T(i.desc||'',i.desc_en||i.desc||'')}</div>${i.price?`<div class="p">${yen(i.price)}<small>${T('（税込）','tax incl.')}</small></div>`:`<div class="p free">${T('無料','Complimentary')}</div>`}</div>
+  <div class="qty"><button aria-label="−" data-id="${i.id}" data-d="-1" disabled>−</button><span id="q-${i.id}">0</span><button aria-label="+" data-id="${i.id}" data-d="1">+</button></div></div>`).join('')}</div></section>`).join('');
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.getElementById('cat-'+b.dataset.c).scrollIntoView({behavior:'smooth'})});
  document.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>add(b.dataset.id,+b.dataset.d));
  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(4);document.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('on',c.dataset.c===id);if(c.dataset.c===id)c.scrollIntoView({block:'nearest',inline:'center'})})}}),{rootMargin:'-80px 0px -70% 0px'});
@@ -133,43 +136,49 @@ const total=()=>lines().reduce((a,l)=>a+l.it.price*l.q,0);
 const hasAlcohol=()=>lines().some(l=>M.alcohol.includes(l.it.cat));
 function bar(){const n=lines().reduce((a,l)=>a+l.q,0);$('cnt').textContent=n+(n===1?' ITEM':' ITEMS');$('sum').textContent=yen(total());$('bar').classList.toggle('on',n>0)}
 function openSheet(){const t=total(),paid=t>0;
- $('panel').innerHTML=`<div class="cap">Your Order</div><h3>ご注文の確認</h3>
- ${lines().map(l=>`<div class="line"><span>${l.it.name} × ${l.q}</span><span>${l.it.price?yen(l.it.price*l.q):'無料'}</span></div>`).join('')}
- <div class="tot"><span class="cap">Total（税込）</span><b>${yen(t)}</b></div>
- <div class="fi" id="fName"><label>ご宿泊者のお名前</label><input id="guest" autocomplete="name" placeholder="山田 太郎"></div>
+ $('panel').innerHTML=`<div class="cap">Your Order</div><h3>${T('ご注文の確認','Your order')}</h3>
+ ${lines().map(l=>`<div class="line"><span>${NM(l.it)} × ${l.q}</span><span>${l.it.price?yen(l.it.price*l.q):T('無料','Complimentary')}</span></div>`).join('')}
+ <div class="tot"><span class="cap">Total${T('（税込）',' (tax incl.)')}</span><b>${yen(t)}</b></div>
+ <div class="fi" id="fName"><label>${T('ご宿泊者のお名前','Guest name')}</label><input id="guest" autocomplete="name" placeholder="${T('山田 太郎','Taro Yamada')}"></div>
  ${paid?`<div class="cap" style="margin-bottom:8px">Payment</div><div class="pay" id="pay">
-  <label class="on"><input type="radio" name="pm" value="card" checked>いまカードで支払う</label>
-  <label><input type="radio" name="pm" value="later">チェックアウト時にまとめて精算</label></div>`:''}
- ${hasAlcohol()?`<label class="chk"><input type="checkbox" id="age">20歳以上であることを確認します。</label>`:''}
- <div class="row"><button class="btn ghost" onclick="closeSheet()">戻る</button><button class="btn" id="go" onclick="order()">${paid?'注文する':'お届けを依頼'}</button></div>
- <p class="note">カード決済は Stripe の安全な画面で行います。本サイトでカード番号をお預かりすることはありません。</p>`;
+  <label class="on"><input type="radio" name="pm" value="card" checked>${T('いまカードで支払う','Pay now by card')}</label>
+  <label><input type="radio" name="pm" value="later">${T('チェックアウト時にまとめて精算','Settle at check-out')}</label></div>`:''}
+ ${hasAlcohol()?`<label class="chk"><input type="checkbox" id="age">${T('20歳以上であることを確認します。','I confirm I am 20 or older.')}</label>`:''}
+ <div class="row"><button class="btn ghost" onclick="closeSheet()">${T('戻る','Back')}</button><button class="btn" id="go" onclick="order()">${paid?T('注文する','Place order'):T('お届けを依頼','Request delivery')}</button></div>
+ <p class="note">${T('カード決済は Stripe の安全な画面で行います。本サイトでカード番号をお預かりすることはありません。','Card payments are made on Stripe’s secure page. We never hold card numbers on this site.')}</p>`;
  document.querySelectorAll('#pay label').forEach(l=>l.onclick=()=>{document.querySelectorAll('#pay label').forEach(x=>x.classList.remove('on'));l.classList.add('on')});
  $('sheet').classList.add('on')}
 function closeSheet(){$('sheet').classList.remove('on')}
 async function order(){
- const name=$('guest').value.trim();$('fName').classList.toggle('err',!name);if(!name){toast('お名前をご記入ください');return}
- if(hasAlcohol()&&!$('age').checked){toast('20歳以上の確認にチェックしてください');return}
+ const name=$('guest').value.trim();$('fName').classList.toggle('err',!name);if(!name){toast(T('お名前をご記入ください','Please enter your name'));return}
+ if(hasAlcohol()&&!$('age').checked){toast(T('20歳以上の確認にチェックしてください','Please confirm you are 20 or older'));return}
  const pm=(document.querySelector('input[name=pm]:checked')||{}).value||'free';
- const go=$('go');go.disabled=true;go.textContent='送信中…';
+ const go=$('go');go.disabled=true;go.textContent=T('送信中…','Sending…');
  const fd=new URLSearchParams({'form-name':'minibar',guest:name,items:lines().map(l=>`${l.it.name} × ${l.q}`).join('\n'),total:yen(total()),payment:{card:'カード',later:'チェックアウト時精算',free:'無料'}[pm]});
  try{
   if(window.PREVIEW){await new Promise(r=>setTimeout(r,500));done(pm==='card'?'card-preview':pm);return}
   const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()});if(!r.ok)throw 0;
   if(pm==='card'){const s=await fetch('/api/minibar-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({guest:name,items:lines().map(l=>({id:l.it.id,qty:l.q}))})});
    const j=await s.json().catch(()=>({}));if(s.ok&&j.url){location.href=j.url;return}
-   toast('カード決済を開始できませんでした。チェックアウト時精算に切り替えてください');go.disabled=false;go.textContent='注文する';return}
+   toast(T('カード決済を開始できませんでした。チェックアウト時精算に切り替えてください','Card payment could not start. Please choose to settle at check-out.'));go.disabled=false;go.textContent=T('注文する','Place order');return}
   done(pm)}
- catch(_){toast('送信できませんでした。もう一度お試しください');go.disabled=false;go.textContent='注文する'}}
+ catch(_){toast(T('送信できませんでした。もう一度お試しください','Could not send. Please try again.'));go.disabled=false;go.textContent=T('注文する','Place order')}}
 function done(kind){Object.keys(cart).forEach(id=>add(id,-99));
- const msg={later:'ご注文を承りました。<br>お代はチェックアウト時にまとめて精算いたします。',free:'承りました。<br>ごゆっくりお過ごしください。',paid:'お支払いが完了しました。<br>ごゆっくりお過ごしください。','card-preview':'プレビューのため、ここで決済画面（Stripe）に移動する想定です。<br>実際の決済は行われていません。'}[kind];
- $('panel').innerHTML=`<div class="done"><div class="n">902</div><div class="cap" style="margin:14px 0 10px">Thank you</div><p style="font-size:14px;line-height:2">${msg}</p><button class="btn ghost" style="margin:26px auto 0" onclick="closeSheet()">メニューに戻る</button></div>`;
+ const msg={later:T('ご注文を承りました。<br>お代はチェックアウト時にまとめて精算いたします。','Your order is received.<br>It will be settled at check-out.'),free:T('承りました。<br>ごゆっくりお過ごしください。','Received.<br>Enjoy your evening.'),paid:T('お支払いが完了しました。<br>ごゆっくりお過ごしください。','Payment complete.<br>Enjoy your evening.'),'card-preview':T('プレビューのため、ここで決済画面（Stripe）に移動する想定です。<br>実際の決済は行われていません。','In this preview, this is where Stripe checkout would open.<br>No payment has been made.')}[kind];
+ $('panel').innerHTML=`<div class="done"><div class="n">902</div><div class="cap" style="margin:14px 0 10px">Thank you</div><p style="font-size:14px;line-height:2">${msg}</p><button class="btn ghost" style="margin:26px auto 0" onclick="closeSheet()">${T('メニューに戻る','Back to menu')}</button></div>`;
  $('sheet').classList.add('on')}
+function setLang(l){LANG=l;document.documentElement.lang=l;document.body.classList.toggle('en',l==='en');
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ try{localStorage.setItem('na902-lang',l)}catch(_){}
+ render();Object.entries(cart).forEach(([id,q])=>{$('q-'+id).textContent=q;$('it-'+id).classList.add('has');$('it-'+id).querySelector('[data-d="-1"]').disabled=false});
+ if($('sheet').classList.contains('on')&&$('go'))openSheet()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 window.openSheet=openSheet;window.closeSheet=closeSheet;window.order=order;
 (async()=>{
- try{M=window.MINIBAR||await (await fetch('minibar.json',{cache:'no-store'})).json()}catch(_){toast('メニューを読み込めませんでした')}
- render();
+ try{M=window.MINIBAR||await (await fetch('minibar.json',{cache:'no-store'})).json()}catch(_){toast(T('メニューを読み込めませんでした','The menu could not be loaded'))}
+ setLang((()=>{try{const s=localStorage.getItem('na902-lang');if(s)return s}catch(_){}return (navigator.language||'ja').toLowerCase().startsWith('ja')?'ja':'en'})());
  const q=new URLSearchParams(location.search);
- if(q.get('paid'))done('paid');else if(q.get('canceled'))toast('お支払いはキャンセルされました');
+ if(q.get('paid'))done('paid');else if(q.get('canceled'))toast(T('お支払いはキャンセルされました','Payment was cancelled'));
  if(q.toString())history.replaceState(null,'',location.pathname);
 })();
 }
