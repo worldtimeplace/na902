@@ -142,9 +142,9 @@ h2{font-size:38px;line-height:1.1;margin:6px 0 18px}
 .done{text-align:center;padding:90px 0 40px}
 .done .seal2{font-family:var(--serif);font-size:72px;color:var(--gold)}
 body.en .ja,body:not(.en) .en{display:none!important}
-.lang{position:fixed;top:14px;right:14px;z-index:30;display:flex;gap:2px;mix-blend-mode:difference}
-.lang button{background:none;border:0;color:#fff;font-family:var(--sans);font-size:10px;letter-spacing:.24em;padding:10px 8px;opacity:.45;cursor:pointer}
-.lang button.on{opacity:1}
+.lang{position:fixed;top:14px;right:14px;z-index:30;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(14,15,18,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(199,168,102,.55);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.lang button{background:none;border:0;border-radius:999px;color:#E9E2D3;font-family:var(--sans);font-size:11px;letter-spacing:.18em;padding:8px 13px 8px calc(13px + .18em);min-width:44px;cursor:pointer;transition:background .25s,color .25s}
+.lang button.on{background:#C7A866;color:#16130E}
 /* tab bar */
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(237,232,223,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding:0 0 env(safe-area-inset-bottom);z-index:20}
 nav a{flex:1;text-transform:uppercase;text-align:center;padding:22px 0 26px;font-size:10px;letter-spacing:.28em;color:var(--mute);cursor:pointer;position:relative}

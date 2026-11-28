@@ -75,7 +75,10 @@ section.cat h2 small{font-family:var(--jp);font-size:13px;color:var(--mute);lett
 #toast.on{opacity:1}
 @media(max-width:520px){.item{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px}.ico{width:44px;height:44px}.photo{grid-template-columns:52px minmax(0,1fr)}.pic{width:52px;height:92px}.ico svg{width:26px;height:26px}.qty{grid-column:1/-1;justify-content:flex-end;margin-top:-6px}}
 body.en .ja,body:not(.en) .en{display:none!important}
-.lang{display:flex;gap:2px}.lang button{background:none;border:0;font-family:var(--sans);font-size:10px;letter-spacing:.24em;padding:10px 6px;color:var(--mute);cursor:pointer}.lang button.on{color:var(--ink)}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(14,15,18,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(199,168,102,.55);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.lang button{background:none;border:0;border-radius:999px;color:#E9E2D3;font-family:var(--sans);font-size:11px;letter-spacing:.18em;padding:8px 13px 8px calc(13px + .18em);min-width:44px;cursor:pointer;transition:background .25s,color .25s}
+.lang button.on{background:#C7A866;color:#16130E}
+
 .sample{font-size:11px;color:var(--mute);padding:30px 0 0}
 </style>
 </head>
