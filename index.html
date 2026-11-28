@@ -292,6 +292,24 @@ h2{font-size:clamp(30px,7.4vw,44px);margin:8px 0 14px}
 .card{margin-bottom:24px}
 .subh{margin:32px 0 4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* event cards */
+.evc{border-top:1px solid var(--line);padding:26px 0 28px}
+.evc:last-child{border-bottom:1px solid var(--line)}
+.evc .when{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
+.evc .when b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink);letter-spacing:.02em;line-height:1.1}
+.evc .when i{font-style:normal;font-family:var(--serif);font-size:15px;color:var(--ink)}
+.evc .when .tag{margin-left:auto;font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--bronze);border:1px solid var(--bronze);padding:4px 8px;line-height:1}
+.evc h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.3;margin:0 0 6px;color:var(--ink)}
+.evc .desc{font-size:14px;line-height:1.85;color:var(--soft);margin:0 0 16px}
+.evc dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 20px;font-size:14px;line-height:1.5}
+.evc dt{color:var(--mute);font-size:12px;letter-spacing:.08em;padding-top:1px}
+.evc dd{margin:0;color:var(--ink)}
+.evc .btn-ev{display:block;width:100%;padding:15px 0;background:var(--ink);color:var(--paper);border:0;font-family:var(--sans);font-size:11px;letter-spacing:.24em;cursor:pointer;transition:background .3s}
+.evc .btn-ev:hover{background:#000}
+.evc .btn-ev.on{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.evc .btn-ev:disabled{background:var(--line);color:var(--mute);cursor:default}
+body.en .evc .when b{font-size:26px}
 </style>
 </head>
 <body class="arrive">
@@ -389,7 +407,7 @@ h2{font-size:clamp(30px,7.4vw,44px);margin:8px 0 14px}
   <div class="sec-top"><div class="cap">01</div><h2>Gatherings</h2>
   <p class="jp"><span class="ja">ワインとウイスキーのテイスティング。<br>各回最大10名、ご紹介の方のみ。</span><span class="en">Wine and whisky tastings.<br>Ten guests at most, by introduction only.</span></p></div>
   <div id="evList"></div>
-  <p class="note"><span class="ja">定員は各回最大10名。先着順にて承り、定員に達し次第締め切ります。</span><span class="en">Each gathering seats ten at most, on a first-come basis.</span></p>
+  <p class="note"><span class="ja">各回最大10名。先着順で承り、<br>定員に達し次第締め切ります。</span><span class="en">Each gathering seats ten at most, on a first-come basis.</span></p>
 </div></div></section>
 
 <!-- STAY -->
@@ -529,12 +547,16 @@ addEventListener('scroll',hdState,{passive:true});
 function pbarState(){const cur=(document.querySelector('.view.on')||{}).id;const n=cart.length;$('pbar').classList.toggle('on',n>0&&!['pass','guest','thanks'].includes(cur));$('pbarN').textContent=n+(LANG==='en'?(n===1?' item':' items'):' 件');$('pbarT').textContent=yen(cart.reduce((a,c)=>a+c.p,0))}
 // events
 const W=['SUN','MON','TUE','WED','THU','FRI','SAT'],M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-function renderEv(){$('evList').innerHTML=EVENTS.map((e,i)=>`<div class="ev"><div class="d"><span>${M[e.d.getMonth()]}</span><b>${e.d.getDate()}</b><span>${W[e.d.getDay()]}</span></div>
-<div><h3>${e.t}</h3><div class="meta">${e.h} · ${yen(e.p)} ${T('/ 名','per guest')}</div>
-<div class="seats"><b style="width:${Math.round(e.taken/e.cap*100)}%"></b></div>
-<div class="meta">${T(`残り ${e.cap-e.taken} 席 / 定員 ${e.cap} 名`,`${e.cap-e.taken} of ${e.cap} seats left`)}</div><button class="mini" onclick="addEv(${i},this)">Request a Seat</button></div></div>`).join('')}
+const WJ=['日','月','火','水','木','金','土'],WE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderEv(){$('evList').innerHTML=EVENTS.map((e,i)=>{const left=e.cap-e.taken,d=e.d;
+const when=LANG==='en'?`<b>${d.getDate()} ${ME[d.getMonth()]}</b><i>${WE[d.getDay()]}</i>`:`<b>${d.getMonth()+1}月${d.getDate()}日</b><i>${WJ[d.getDay()]}曜日</i>`;
+const tag=left<=0?T('満席','FULL'):left<=3?T('残りわずか','FEW SEATS LEFT'):'';
+return `<div class="evc"><div class="when">${when}${tag?`<span class="tag">${tag}</span>`:''}</div>
+<h3>${e.t}</h3>${e.ja?`<p class="desc">${T(e.ja,e.en||e.ja)}</p>`:''}
+<dl><dt>${T('時間','Time')}</dt><dd>${e.h}</dd><dt>${T('会費','Fee')}</dt><dd>${yen(e.p)}<span style="color:var(--mute)">${T('（お一人様）',' per guest')}</span></dd><dt>${T('空席','Seats')}</dt><dd>${left>0?T(`残り ${left} 席`,`${left} left`):T('満席','Full')}<span style="color:var(--mute)">${T(`（定員 ${e.cap} 名）`,` of ${e.cap}`)}</span></dd></dl>
+<button class="btn-ev" onclick="addEv(${i},this)"${left<=0?' disabled':''}>${left<=0?T('満席','FULL'):T('この回を申し込む','REQUEST A SEAT')}</button></div>`}).join('')}
 renderEv();
-function addEv(i,b){const e=EVENTS[i];cart.push({n:e.t,s:`${e.d.getMonth()+1}/${e.d.getDate()} · ${T('1 名','1 guest')}`,p:e.p});b.classList.add('on');b.textContent='Requested';badge();toast(T('Gathering をパスに追加しました','Added to your Pass'))}
+function addEv(i,b){const e=EVENTS[i];cart.push({n:e.t,s:`${e.d.getMonth()+1}/${e.d.getDate()} · ${T('1 名','1 guest')}`,p:e.p});b.classList.add('on');b.textContent=T('パスに追加しました','ADDED TO YOUR PASS');b.disabled=false;b.onclick=null;badge();toast(T('Gathering をパスに追加しました','Added to your Pass'))}
 // products
 // calendar
 let vm=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),ci=null,co=null;
