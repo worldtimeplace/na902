@@ -27,16 +27,21 @@ function gatePage(error) {
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000}
 body{display:flex;align-items:center;justify-content:center;flex-direction:column}
-.mark{margin-bottom:54px;font-family:"Tenor Sans",Arial,sans-serif;font-size:12px;letter-spacing:.6em;padding-left:.6em;color:#ffffff;animation:fade 2s both}
-form{width:220px}
-input{width:100%;background:none;border:0;border-bottom:1px solid #2a2a2a;outline:none;color:#d9d2c4;font-family:"Tenor Sans",Arial,sans-serif;font-size:18px;letter-spacing:.5em;text-align:center;padding:12px 0 12px .5em;transition:border-color .4s;animation:fade 1.6s .2s both}
+.mark{display:flex;justify-content:center;margin-bottom:54px;padding-left:.55em;font-family:"Tenor Sans",Arial,sans-serif;font-size:12px;color:#fff;white-space:nowrap;animation:fade 1.6s .2s both}
+.mark span{display:inline-block;letter-spacing:.55em}
+.mark .x{overflow:hidden;max-width:2.2em;animation:fold 1.4s cubic-bezier(.65,0,.25,1) 2.2s forwards}
+@keyframes fold{0%{opacity:1;max-width:2.2em}35%{opacity:0}100%{opacity:0;max-width:0;letter-spacing:0}}
+form{animation:fade 1.2s 3.7s both}
+.again .mark,.again form{animation:none}.again .mark .x{animation:none;opacity:0;max-width:0;letter-spacing:0}
+form{width:220px;margin:0 auto}
+input{width:100%;background:none;border:0;border-bottom:1px solid #2a2a2a;outline:none;color:#d9d2c4;font-family:"Tenor Sans",Arial,sans-serif;font-size:18px;letter-spacing:.5em;text-align:center;padding:12px 0 12px .5em;transition:border-color .4s}
 input:focus{border-color:#6b5a38}
 input::placeholder{color:#3a3a3a;font-size:10px;letter-spacing:.45em}
 p{height:16px;margin-top:18px;font-family:"Tenor Sans",Arial,sans-serif;font-size:10px;letter-spacing:.3em;color:#7a6440;text-align:center}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){input{animation:none}}
-</style></head><body>
-<div class="mark">ROOM 902</div>
+@media(prefers-reduced-motion:reduce){.mark,form,.mark .x{animation:none}.mark .x{opacity:0;max-width:0;letter-spacing:0}}
+</style></head><body class="${error ? "again" : ""}">
+<div class="mark" aria-label="NA 902"><span>N</span><span class="x">I</span><span class="x">S</span><span class="x">H</span><span class="x">I</span><span class="x">&nbsp;</span><span>A</span><span class="x">Z</span><span class="x">A</span><span class="x">B</span><span class="x">U</span><span>&nbsp;</span><span>9</span><span>0</span><span>2</span></div>
 <form method="POST" action="/__enter" autocomplete="off">
 <input name="p" type="password" placeholder="PASSCODE" aria-label="Passcode" autocomplete="current-password" enterkeyhint="go" autofocus>
 </form>
