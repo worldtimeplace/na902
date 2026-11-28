@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>NA 902 · Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Tenor+Sans&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F0EA;--paper:#FAF8F4;--ink:#26241F;--soft:#55514A;--mute:#8A8378;--line:#DCD5C9;--bronze:#8B7355;--night:#141311;--serif:'Marcellus',serif;--sans:'Tenor Sans',sans-serif;--jp:'Zen Old Mincho',serif;--new:#9A6B2F;--ok:#4F6B4A;--paid:#26241F;--cx:#9A938A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--jp);font-size:14px;line-height:1.7;padding-bottom:60px}
+button,input,select,textarea{font:inherit;color:inherit}
+.hd{position:sticky;top:0;z-index:20;background:rgba(243,240,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 8px;max-width:1080px;margin:0 auto}
+.mk{font-family:var(--sans);letter-spacing:.38em;font-size:14px}.mk small{font-size:9px;letter-spacing:.4em;color:var(--mute);margin-left:10px}
+.out{font-family:var(--sans);font-size:10px;letter-spacing:.24em;color:var(--mute);text-decoration:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 14px 0;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;padding:10px 12px 12px;font-size:13.5px;color:var(--mute);white-space:nowrap;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.tabs .dot{display:inline-block;min-width:16px;height:16px;border-radius:8px;background:var(--new);color:#fff;font-family:var(--sans);font-size:10px;line-height:16px;text-align:center;margin-left:5px;padding:0 4px}
+main{max-width:1080px;margin:0 auto;padding:22px 20px}
+.view{display:none}.view.on{display:block;animation:f .35s ease}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2}
+h3{font-family:var(--jp);font-weight:600;font-size:14px;margin:0 0 12px;letter-spacing:.04em}
+.cap{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.mnav{display:flex;align-items:center;gap:6px}
+.mnav button{width:34px;height:34px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:15px}
+.mnav b{font-family:var(--jp);font-weight:600;font-size:16px;min-width:118px;text-align:center}
+.card{background:var(--paper);border:1px solid var(--line);padding:20px;margin-bottom:14px}
+.hero .big{font-family:var(--serif);font-size:40px;line-height:1.1;margin:6px 0 2px}
+.hero .of{color:var(--soft);font-size:13px}
+.prog{position:relative;height:8px;background:#ECE7DE;margin:18px 0 8px;border-radius:4px}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:4px;max-width:100%}
+.prog .rent{position:absolute;top:-5px;bottom:-5px;width:0;border-left:1.5px dashed var(--bronze)}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.legend .r{color:var(--bronze)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--paper);border:1px solid var(--line);padding:14px 16px}
+.tile b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin-top:4px}
+.tile span.s{font-size:11.5px;color:var(--mute)}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .card{margin-bottom:0}}
+.split{display:flex;gap:0;margin-top:4px}
+.split div{flex:1;padding:4px 0}.split div+div{border-left:1px solid var(--line);padding-left:16px}
+.split b{font-family:var(--serif);font-weight:400;font-size:20px;display:block}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--sans);font-size:10px;fill:var(--mute)}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--night);color:#fff;font-size:12px;padding:7px 10px;line-height:1.5;opacity:0;transition:opacity .12s;white-space:nowrap}
+.tip.on{opacity:1}
+.list .it{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}
+.list .it:first-child{border-top:0}
+.list .dt{min-width:58px;font-family:var(--serif);font-size:17px;line-height:1.2}
+.list .dt small{display:block;font-family:var(--jp);font-size:11px;color:var(--mute)}
+.list .bd{flex:1;min-width:0}
+.list .nm{font-weight:600}
+.list .sub{font-size:12.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis}
+.list .amt{font-family:var(--serif);font-size:16px;white-space:nowrap;text-align:right}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border:1px solid currentColor;line-height:1.6;margin-top:4px;white-space:nowrap}
+.st-new{color:var(--new)}.st-confirmed{color:var(--ok)}.st-paid{color:var(--paid)}.st-cancelled{color:var(--cx)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none}
+.chips button{border:1px solid var(--line);background:var(--paper);padding:6px 12px;font-size:12.5px;white-space:nowrap;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);border:0;padding:11px 18px;font-size:13px;cursor:pointer;letter-spacing:.04em}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.danger{background:transparent;color:#9b3b2e;border:1px solid #c9a39b}
+.search{width:100%;border:1px solid var(--line);background:var(--paper);padding:11px 14px;margin-bottom:12px;font-size:14px;outline:0}
+.search:focus{border-color:var(--bronze)}
+.empty{color:var(--mute);font-size:13px;padding:18px 0;text-align:center}
+.rank .r{display:grid;grid-template-columns:104px 1fr 46px;align-items:center;gap:10px;padding:7px 0;font-size:13px}
+.rank .track{height:10px;background:#ECE7DE;border-radius:0 4px 4px 0}
+.rank .track i{display:block;height:100%;background:var(--bronze);border-radius:0 4px 4px 0;min-width:2px}
+.rank .n{text-align:right;font-family:var(--serif);font-size:15px}
+.funnel .r{grid-template-columns:120px 1fr 64px}
+.note{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.7}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:40;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(20,19,17,.45)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--paper);padding:22px 20px calc(28px + env(safe-area-inset-bottom));animation:up .28s ease}
+@media(min-width:760px){.sheet .pn{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:620px;max-height:86vh;animation:f .25s ease}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.pn .x{float:right;background:none;border:0;font-size:22px;line-height:1;color:var(--mute);cursor:pointer}
+.fi{margin-bottom:12px}
+.fi label{display:block;font-size:11.5px;color:var(--mute);margin-bottom:3px}
+.fi input,.fi select,.fi textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:7px 0;font-size:15px;outline:0;border-radius:0}
+.fi textarea{min-height:72px;resize:vertical;border:1px solid var(--line);padding:8px}
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--bronze)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.dl{display:grid;grid-template-columns:96px 1fr;gap:5px 12px;font-size:13px;margin:6px 0 16px}
+.dl dt{color:var(--mute)}.dl dd{white-space:pre-wrap;word-break:break-word}
+.acts{display:flex;gap:8px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;font-size:13px;padding:10px 18px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.tags span{font-size:10.5px;border:1px solid var(--line);padding:0 6px;color:var(--soft)}
+.seg{display:flex;border:1px solid var(--line);width:max-content}
+.seg button{background:var(--paper);border:0;padding:6px 12px;font-size:12.5px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl td{padding:8px 0;border-top:1px solid var(--line)}
+.tbl td:last-child{text-align:right}
+.tbl input{width:130px;text-align:right;border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px 0;font-size:14px;outline:0}
+.sample{background:#EFE6D6;color:#6b5634;font-size:12px;padding:8px 12px;margin-bottom:14px}
+</style></head><body>
+<header class="hd"><div class="row"><div class="mk">NA 902<small>ADMIN</small></div><a class="out" href="/admin/logout">ログアウト</a></div>
+<nav class="tabs" id="tabs">
+ <button data-v="dash" class="on">概要</button>
+ <button data-v="book">予約<span class="dot" id="newDot" style="display:none"></span></button>
+ <button data-v="cust">顧客</button>
+ <button data-v="acc">アクセス</button>
+ <button data-v="set">目標</button>
+</nav></header>
+<main>
+<div id="sampleNote"></div>
+
+<!-- DASHBOARD -->
+<section class="view on" id="dash">
+ <div class="bar-top"><h2>Dashboard</h2>
+  <div class="mnav"><button onclick="shiftM(-1)" aria-label="前の月">‹</button><b id="mLabel"></b><button onclick="shiftM(1)" aria-label="次の月">›</button></div></div>
+ <div class="card hero">
+  <div class="cap">売上（確定・入金済）</div>
+  <div class="big" id="dRev">¥0</div>
+  <div class="of" id="dOf"></div>
+  <div class="prog"><i id="dBar"></i><span class="rent" id="dRent"></span></div>
+  <div class="legend"><span id="dPct"></span><span class="r" id="dRentL"></span></div>
+  <div class="split" style="margin-top:16px"><div><span class="cap">Gatherings</span><b id="dEv">¥0</b></div><div><span class="cap">Stay</span><b id="dSt">¥0</b></div></div>
+ </div>
+ <div class="tiles">
+  <div class="tile"><span class="cap">未対応のリクエスト</span><b id="tNew">0</b><span class="s">件 · 見込み <span id="tPipe">¥0</span></span></div>
+  <div class="tile"><span class="cap">確定した予約</span><b id="tConf">0</b><span class="s">件（この月）</span></div>
+  <div class="tile"><span class="cap">宿泊の稼働</span><b id="tOcc">0%</b><span class="s"><span id="tNights">0</span> 泊 / <span id="tDays">30</span> 日</span></div>
+  <div class="tile"><span class="cap">家賃まで</span><b id="tRent">¥0</b><span class="s" id="tRentS">あと</span></div>
+ </div>
+ <div class="two">
+  <div class="card"><h3>月別の売上</h3><div class="chart" id="cMonths"></div><p class="note">棒＝売上（確定・入金済）、横線＝その月の目標、点線＝家賃</p></div>
+  <div class="card"><h3>これからの予定</h3><div class="list" id="upcoming"></div></div>
+ </div>
+</section>
+
+<!-- BOOKINGS -->
+<section class="view" id="book">
+ <div class="bar-top"><h2>Reservations</h2><button class="btn" onclick="editBooking()">＋ 予約を追加</button></div>
+ <div class="chips" id="bChips"></div>
+ <div class="card list" id="bList"></div>
+</section>
+
+<!-- CUSTOMERS -->
+<section class="view" id="cust">
+ <div class="bar-top"><h2>Guests</h2><div style="display:flex;gap:8px"><button class="btn ghost" onclick="csv()">CSV</button><button class="btn" onclick="editCustomer()">＋ 顧客を登録</button></div></div>
+ <input class="search" id="cq" placeholder="名前・フリガナ・メール・電話・紹介者で検索" oninput="renderCust()">
+ <div class="card list" id="cList"></div>
+</section>
+
+<!-- ACCESS -->
+<section class="view" id="acc">
+ <div class="bar-top"><h2>Insights</h2><div class="seg" id="rng"><button data-d="7">7日</button><button data-d="30" class="on">30日</button><button data-d="90">90日</button></div></div>
+ <div class="tiles">
+  <div class="tile"><span class="cap">訪問数</span><b id="aVis">0</b><span class="s">パスコード入室後の訪問</span></div>
+  <div class="tile"><span class="cap">ページビュー</span><b id="aPv">0</b><span class="s">1訪問あたり <span id="aPer">0</span></span></div>
+  <div class="tile"><span class="cap">スマートフォン</span><b id="aMob">0%</b><span class="s">の閲覧</span></div>
+  <div class="tile"><span class="cap">英語表示</span><b id="aEn">0%</b><span class="s">の閲覧</span></div>
+ </div>
+ <div class="card"><h3>日別の訪問数</h3><div class="chart" id="cDays"></div></div>
+ <div class="two">
+  <div class="card"><h3>よく見られているページ</h3><div class="rank" id="aRank"></div></div>
+  <div class="card"><h3>予約までの流れ</h3><div class="rank funnel" id="aFun"></div><p class="note">各段階のページを開いた回数。「送信完了」が予約リクエストの数です。</p></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="set">
+ <div class="bar-top"><h2>Targets</h2></div>
+ <div class="card">
+  <div class="g2"><div class="fi"><label>家賃（月額）</label><input id="sRent" inputmode="numeric"></div>
+  <div class="fi"><label>標準の月間売上目標</label><input id="sTarget" inputmode="numeric"></div></div>
+  <h3 style="margin-top:10px">月ごとの目標（空欄は標準の目標）</h3>
+  <table class="tbl" id="sMonths"></table>
+  <div class="acts"><span></span><button class="btn" onclick="saveSettings()">保存する</button></div>
+ </div>
+ <div class="card"><h3>パスワードについて</h3>
+  <p class="note" style="margin-top:0">管理者パスワードは Netlify の「Environment variables」の <b>ADMIN_PASSCODE</b> で変更できます。変更すると全員がログアウトされます。会員用のパスコード（SITE_PASSCODE）とは別です。30分操作がないと自動でログアウトします。</p></div>
+</section>
+</main>
+
+<div class="sheet" id="sheet"><div class="bg" onclick="closeSheet()"></div><div class="pn" id="pn"></div></div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const yen=n=>'¥'+Math.round(n||0).toLocaleString('ja-JP');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={new:'未対応',confirmed:'確定',paid:'入金済',cancelled:'キャンセル'};
+const VN={home:'ホーム',gather:'Gatherings',stay:'Stay',pass:'パス（申込内容）',guest:'お客様情報の入力',thanks:'送信完了'};
+const WJ='日月火水木金土';
+let DB={bookings:[],customers:[],settings:{rent:500000,target:800000,targets:{}},today:''},HITS=null,days=30;
+let cur=new Date();cur=new Date(cur.getFullYear(),cur.getMonth(),1);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+async function call(path,opt={}){const r=await fetch('/admin/api/'+path,{...opt,headers:{'content-type':'application/json','x-na902':'1'},credentials:'same-origin'});
+ if(r.status===401){location.reload();throw 0}if(!r.ok)throw new Error('error');return r.json()}
+
+// ---------- 計算 ----------
+const ym=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const live=b=>b.status==='confirmed'||b.status==='paid';
+const custOf=id=>DB.customers.find(c=>c.id===id);
+const nameOf=b=>(custOf(b.customerId)||{}).name||(b.guest||{}).name||'（名前なし）';
+function itemsInMonth(m,filter=live){const out=[];DB.bookings.filter(filter).forEach(b=>(b.items||[]).forEach(i=>{if((i.date||'').slice(0,7)===m)out.push({...i,b})}));return out}
+const targetOf=m=>DB.settings.targets?.[m]??DB.settings.target??0;
+const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return `${d.getMonth()+1}/${d.getDate()}（${WJ[d.getDay()]}）`};
+
+// ---------- ダッシュボード ----------
+function shiftM(n){cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);renderDash()}
+function renderDash(){const m=ym(cur);$('mLabel').textContent=`${cur.getFullYear()}年${cur.getMonth()+1}月`;
+ const its=itemsInMonth(m),rev=its.reduce((a,i)=>a+i.price,0),ev=its.filter(i=>i.kind==='event').reduce((a,i)=>a+i.price,0);
+ const tg=targetOf(m),rent=DB.settings.rent||0,scale=Math.max(tg,rent,rev,1);
+ $('dRev').textContent=yen(rev);$('dOf').textContent=`目標 ${yen(tg)}`;
+ $('dBar').style.width=Math.min(100,rev/scale*100)+'%';$('dRent').style.left=Math.min(100,rent/scale*100)+'%';
+ $('dPct').textContent=tg?`目標の ${Math.round(rev/tg*100)}%`:'目標が未設定です';$('dRentL').textContent=`┊ 家賃 ${yen(rent)}`;
+ $('dEv').textContent=yen(ev);$('dSt').textContent=yen(rev-ev);
+ const pend=DB.bookings.filter(b=>b.status==='new');$('tNew').textContent=pend.length;$('tPipe').textContent=yen(pend.reduce((a,b)=>a+(b.items||[]).reduce((x,i)=>x+i.price,0),0));
+ $('tConf').textContent=new Set(its.map(i=>i.b.id)).size;
+ const dim=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();let nights=0;
+ DB.bookings.filter(live).forEach(b=>(b.items||[]).filter(i=>i.kind==='stay').forEach(i=>{for(let k=0;k<(i.nights||0);k++){const d=new Date(i.date+'T00:00:00');d.setDate(d.getDate()+k);if(ym(d)===m)nights++}}));
+ $('tOcc').textContent=Math.round(nights/dim*100)+'%';$('tNights').textContent=nights;$('tDays').textContent=dim;
+ const left=rent-rev;$('tRent').textContent=left>0?yen(left):'達成';$('tRentS').textContent=left>0?'あと（家賃 '+yen(rent)+'）':'家賃分を上回りました';
+ renderMonths();renderUpcoming();
+ const n=DB.bookings.filter(b=>b.status==='new').length;$('newDot').style.display=n?'inline-block':'none';$('newDot').textContent=n}
+
+function renderMonths(){const W=380,H=190,pl=46,pr=8,pt=12,pb=26;const ms=[];for(let k=-4;k<=1;k++)ms.push(new Date(cur.getFullYear(),cur.getMonth()+k,1));
+ const data=ms.map(d=>{const m=ym(d);return{m,label:`${d.getMonth()+1}月`,rev:itemsInMonth(m).reduce((a,i)=>a+i.price,0),tg:targetOf(m)}});
+ const rent=DB.settings.rent||0,max=Math.max(...data.map(x=>Math.max(x.rev,x.tg)),rent,1)*1.1;
+ const y=v=>pt+(H-pt-pb)*(1-v/max),bw=(W-pl-pr)/data.length;let g='';
+ [0,.5,1].forEach(f=>{const v=max/1.1*f;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#E6E0D5"/><text x="${pl-6}" y="${y(v)+3}" text-anchor="end">${v>=1e4?Math.round(v/1e4)+'万':0}</text>`});
+ g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(rent)}" y2="${y(rent)}" stroke="#8B7355" stroke-dasharray="3 4"/>`;
+ data.forEach((x,i)=>{const cx=pl+bw*i+bw/2,w=Math.min(34,bw*.52),h=H-pb-y(x.rev),isCur=x.m===ym(cur);
+  const top=y(x.rev),r=Math.min(4,h);
+  g+=h>0?`<path d="M${cx-w/2},${H-pb} V${top+r} Q${cx-w/2},${top} ${cx-w/2+r},${top} H${cx+w/2-r} Q${cx+w/2},${top} ${cx+w/2},${top+r} V${H-pb} Z" fill="${isCur?'#26241F':'#B5A68F'}"/>`:'';
+  if(x.tg)g+=`<line x1="${cx-w/2-5}" x2="${cx+w/2+5}" y1="${y(x.tg)}" y2="${y(x.tg)}" stroke="#26241F" stroke-width="2"/>`;
+  g+=`<text x="${cx}" y="${H-8}" text-anchor="middle" style="fill:${isCur?'#26241F':''}">${x.label}</text>`;
+  g+=`<rect x="${pl+bw*i}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent" data-tip="${x.label}｜売上 ${yen(x.rev)}<br>目標 ${yen(x.tg)}"/>`});
+ g+=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#CFC7BA"/>`;
+ $('cMonths').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="月別の売上">${g}</svg>`}
+
+function renderUpcoming(){const today=DB.today||new Date().toISOString().slice(0,10);const rows=[];
+ DB.bookings.filter(b=>b.status!=='cancelled').forEach(b=>(b.items||[]).forEach(i=>{if((i.date||'')>=today)rows.push({...i,b})}));
+ rows.sort((a,b)=>a.date.localeCompare(b.date));
+ $('upcoming').innerHTML=rows.slice(0,6).map(r=>{const d=new Date(r.date+'T00:00:00');return `<div class="it" onclick="showBooking('${r.b.id}')"><div class="dt">${d.getMonth()+1}/${d.getDate()}<small>${WJ[d.getDay()]}曜</small></div><div class="bd"><div class="nm">${esc(nameOf(r.b))}</div><div class="sub">${esc(r.title)}${r.kind==='stay'?` · ${r.nights}泊`:''} · ${r.guests||1}名</div></div><div class="amt">${yen(r.price)}<br><span class="pill st-${r.b.status}">${ST[r.b.status]}</span></div></div>`}).join('')||'<div class="empty">これからの予定はありません</div>'}
+
+// ---------- 予約 ----------
+let bf='all';
+function renderBook(){const cnt=s=>DB.bookings.filter(b=>s==='all'||b.status===s).length;
+ $('bChips').innerHTML=['all','new','confirmed','paid','cancelled'].map(s=>`<button class="${bf===s?'on':''}" onclick="bf='${s}';renderBook()">${s==='all'?'すべて':ST[s]} ${cnt(s)}</button>`).join('');
+ const rows=DB.bookings.filter(b=>bf==='all'||b.status===bf).sort((a,b)=>(b.created||'').localeCompare(a.created||''));
+ $('bList').innerHTML=rows.map(b=>{const first=(b.items||[])[0]||{};const d=first.date?new Date(first.date+'T00:00:00'):null;const tot=(b.items||[]).reduce((a,i)=>a+i.price,0);
+  return `<div class="it" onclick="showBooking('${b.id}')"><div class="dt">${d?`${d.getMonth()+1}/${d.getDate()}<small>${WJ[d.getDay()]}曜</small>`:'—'}</div><div class="bd"><div class="nm">${esc(nameOf(b))}</div><div class="sub">${(b.items||[]).map(i=>esc(i.title)+(i.kind==='stay'?` ${i.nights}泊`:'')).join(' / ')||'—'}</div><div class="sub" style="color:var(--mute)">受付 ${esc((b.created||'').slice(5,10).replace('-','/'))} · ${esc(b.source||'')}${b.payment?' · '+esc(b.payment):''}</div></div><div class="amt">${yen(tot)}<br><span class="pill st-${b.status}">${ST[b.status]}</span></div></div>`}).join('')||'<div class="empty">予約はまだありません</div>'}
+
+function showBooking(id){const b=DB.bookings.find(x=>x.id===id);if(!b)return;const g=b.guest||{};const c=custOf(b.customerId);
+ const L=[['お名前',g.name||c?.name],['フリガナ',g.kana||c?.kana],['メール',g.email||c?.email],['電話',g.tel||c?.tel],['ご紹介者',g.referrer||c?.referrer],['お支払い',b.payment],['到着予定',g.arrival],['ご住所',g.address],['ご職業',g.occupation],['同伴者',g.companions],['国籍',g.nationality],['旅券番号',g.passport_no],['アレルギー',g.allergies],['ご要望',g.requests],['ご案内メール',g.marketing]].filter(x=>x[1]);
+ openSheet(`<button class="x" onclick="closeSheet()">×</button><div class="cap">${esc(b.source||'')} · 受付 ${esc((b.created||'').slice(0,10))}</div><h2 style="margin:4px 0 14px">${esc(nameOf(b))}</h2>
+ ${(b.items||[]).map(i=>`<div class="card" style="padding:12px 14px;margin-bottom:8px"><b>${esc(i.title)}</b><div class="sub" style="font-size:13px;color:var(--soft)">${fmtD(i.date)}${i.kind==='stay'?` 〜 ${fmtD(i.end)} · ${i.nights}泊`:''} · ${i.guests||1}名 · ${yen(i.price)}</div></div>`).join('')}
+ <dl class="dl">${L.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+ <div class="fi"><label>ステータス</label><select id="bS">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===b.status?' selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="fi"><label>メモ（社内用）</label><textarea id="bN">${esc(b.notes)}</textarea></div>
+ <div class="acts"><button class="btn danger" onclick="delBooking('${b.id}')">削除</button><span style="display:flex;gap:8px">${c?`<button class="btn ghost" onclick="showCustomer('${c.id}')">顧客情報</button>`:''}<button class="btn ghost" onclick="editBooking('${b.id}')">内容を編集</button><button class="btn" onclick="saveStatus('${b.id}')">保存</button></span></div>`)}
+async function saveStatus(id){const b=DB.bookings.find(x=>x.id===id);const nb=await call('booking',{method:'POST',body:JSON.stringify({...b,status:$('bS').value,notes:$('bN').value})});Object.assign(b,nb);closeSheet();toast('保存しました');renderAll()}
+async function delBooking(id){if(!confirm('この予約を削除します。元に戻せません。よろしいですか？'))return;await call('booking?id='+id,{method:'DELETE'});DB.bookings=DB.bookings.filter(b=>b.id!==id);closeSheet();toast('削除しました');renderAll()}
+
+function editBooking(id){const b=id?DB.bookings.find(x=>x.id===id):{status:'confirmed',items:[{kind:'event',title:'',date:DB.today,guests:1,price:0}]};const i=(b.items||[])[0]||{};
+ const opts=DB.customers.slice().sort((a,b)=>(a.kana||a.name).localeCompare(b.kana||b.name,'ja')).map(c=>`<option value="${c.id}"${c.id===b.customerId?' selected':''}>${esc(c.name)}</option>`).join('');
+ openSheet(`<button class="x" onclick="closeSheet()">×</button><h2 style="margin-bottom:16px">${id?'予約を編集':'予約を追加'}</h2>
+ <div class="fi"><label>お客様</label><select id="eC"><option value="">— 選択してください —</option>${opts}</select></div>
+ <div class="g2"><div class="fi"><label>種類</label><select id="eK" onchange="$('eEndW').style.display=this.value==='stay'?'block':'none'"><option value="event"${i.kind!=='stay'?' selected':''}>Gathering</option><option value="stay"${i.kind==='stay'?' selected':''}>Stay（宿泊）</option></select></div>
+ <div class="fi"><label>ステータス</label><select id="eS">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===b.status?' selected':''}>${v}</option>`).join('')}</select></div></div>
+ <div class="fi"><label>内容（イベント名など）</label><input id="eT" value="${esc(i.title)}"></div>
+ <div class="g2"><div class="fi"><label>日付 / チェックイン</label><input id="eD" type="date" value="${esc(i.date)}"></div><div class="fi" id="eEndW" style="display:${i.kind==='stay'?'block':'none'}"><label>チェックアウト</label><input id="eE" type="date" value="${esc(i.end)}"></div></div>
+ <div class="g2"><div class="fi"><label>人数</label><input id="eG" inputmode="numeric" value="${i.guests||1}"></div><div class="fi"><label>金額（税込）</label><input id="eP" inputmode="numeric" value="${i.price||0}"></div></div>
+ <div class="fi"><label>お支払い方法</label><select id="eY">${['','クレジットカード','銀行振込','当日払い','その他'].map(p=>`<option${p===(b.payment||'')?' selected':''}>${p}</option>`).join('')}</select></div>
+ <div class="fi"><label>メモ（社内用）</label><textarea id="eN">${esc(b.notes)}</textarea></div>
+ ${(b.items||[]).length>1?'<p class="note">※ この予約には複数の内容があります。ここでは1件目のみ編集できます。</p>':''}
+ <div class="acts"><span></span><button class="btn" onclick="saveBooking(${id?`'${id}'`:'null'})">保存</button></div>`)}
+async function saveBooking(id){const b=id?DB.bookings.find(x=>x.id===id):{};const kind=$('eK').value,date=$('eD').value,end=$('eE').value;
+ if(!$('eC').value||!date){toast('お客様と日付を入力してください');return}
+ const nights=kind==='stay'&&end?Math.max(0,Math.round((new Date(end)-new Date(date))/864e5)):0;
+ const it={kind,title:$('eT').value||(kind==='stay'?'Stay':'Gathering'),date,end:kind==='stay'?end:'',nights,guests:+$('eG').value||1,price:+String($('eP').value).replace(/[^\d]/g,'')||0};
+ const items=[it,...((b.items||[]).slice(1))];
+ const nb=await call('booking',{method:'POST',body:JSON.stringify({...b,id:id||undefined,customerId:$('eC').value,status:$('eS').value,payment:$('eY').value,notes:$('eN').value,items})});
+ if(id)Object.assign(b,nb);else DB.bookings.push(nb);closeSheet();toast('保存しました');renderAll()}
+
+// ---------- 顧客 ----------
+function statsOf(c){const bs=DB.bookings.filter(b=>b.customerId===c.id);const done=bs.filter(live);const dates=done.flatMap(b=>(b.items||[]).map(i=>i.date)).sort();
+ return{n:done.length,spend:done.reduce((a,b)=>a+(b.items||[]).reduce((x,i)=>x+i.price,0),0),last:dates[dates.length-1]||'',all:bs}}
+function renderCust(){const q=($('cq').value||'').trim().toLowerCase();
+ const rows=DB.customers.filter(c=>!q||[c.name,c.kana,c.email,c.tel,c.referrer,c.company,(c.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)).map(c=>({c,s:statsOf(c)})).sort((a,b)=>b.s.spend-a.s.spend||(a.c.kana||a.c.name).localeCompare(b.c.kana||b.c.name,'ja'));
+ $('cList').innerHTML=rows.map(({c,s})=>`<div class="it" onclick="showCustomer('${c.id}')"><div class="bd"><div class="nm">${esc(c.name)} <span style="font-weight:400;font-size:12px;color:var(--mute)">${esc(c.kana)}</span></div><div class="sub">${esc(c.referrer?'紹介：'+c.referrer:c.email||'')}</div>${(c.tags||[]).length?`<div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div><div class="amt">${yen(s.spend)}<br><span style="font-family:var(--jp);font-size:11.5px;color:var(--mute)">${s.n}回${s.last?' · 最終 '+s.last.slice(5).replace('-','/'):''}</span></div></div>`).join('')||`<div class="empty">${q?'該当するお客様はいません':'顧客はまだ登録されていません'}</div>`}
+function showCustomer(id){const c=custOf(id);if(!c)return;const s=statsOf(c);
+ const L=[['フリガナ',c.kana],['メール',c.email],['電話',c.tel],['会社・肩書き',c.company],['ご紹介者',c.referrer],['誕生日',c.birthday],['ご案内メール',c.newsletter?'希望':''],['登録',`${(c.created||'').slice(0,10)}（${c.source||''}）`],['メモ',c.notes]].filter(x=>x[1]);
+ openSheet(`<button class="x" onclick="closeSheet()">×</button><div class="cap">Guest</div><h2 style="margin:4px 0 6px">${esc(c.name)}</h2>${(c.tags||[]).length?`<div class="tags" style="margin-bottom:10px">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+ <div class="tiles" style="grid-template-columns:repeat(2,1fr);margin:12px 0"><div class="tile"><span class="cap">ご利用</span><b>${s.n}回</b></div><div class="tile"><span class="cap">累計</span><b>${yen(s.spend)}</b></div></div>
+ <dl class="dl">${L.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+ <h3>ご利用履歴</h3><div class="list">${s.all.sort((a,b)=>((b.items||[])[0]?.date||'').localeCompare((a.items||[])[0]?.date||'')).map(b=>`<div class="it" onclick="showBooking('${b.id}')"><div class="bd"><div class="sub" style="color:var(--ink)">${(b.items||[]).map(i=>fmtD(i.date)+' '+esc(i.title)).join(' / ')}</div></div><div class="amt" style="font-size:14px">${yen((b.items||[]).reduce((a,i)=>a+i.price,0))}<br><span class="pill st-${b.status}">${ST[b.status]}</span></div></div>`).join('')||'<div class="empty">まだありません</div>'}</div>
+ <div class="acts"><button class="btn danger" onclick="delCustomer('${c.id}')">削除</button><button class="btn" onclick="editCustomer('${c.id}')">編集</button></div>`)}
+function editCustomer(id){const c=id?custOf(id):{};
+ openSheet(`<button class="x" onclick="closeSheet()">×</button><h2 style="margin-bottom:16px">${id?'顧客情報を編集':'顧客を登録'}</h2>
+ <div class="g2"><div class="fi"><label>お名前 *</label><input id="fN" value="${esc(c.name)}"></div><div class="fi"><label>フリガナ</label><input id="fK" value="${esc(c.kana)}"></div></div>
+ <div class="g2"><div class="fi"><label>メール</label><input id="fE" type="email" value="${esc(c.email)}"></div><div class="fi"><label>電話</label><input id="fT" type="tel" value="${esc(c.tel)}"></div></div>
+ <div class="g2"><div class="fi"><label>会社・肩書き</label><input id="fCo" value="${esc(c.company)}"></div><div class="fi"><label>ご紹介者</label><input id="fR" value="${esc(c.referrer)}"></div></div>
+ <div class="g2"><div class="fi"><label>誕生日</label><input id="fB" type="date" value="${esc(c.birthday)}"></div><div class="fi"><label>タグ（読点「、」区切り）</label><input id="fG" value="${esc((c.tags||[]).join('、'))}" placeholder="VIP、ワイン好き"></div></div>
+ <div class="fi"><label>メモ（好み・アレルギー・会話の内容など）</label><textarea id="fM">${esc(c.notes)}</textarea></div>
+ <div class="acts"><span></span><button class="btn" onclick="saveCustomer(${id?`'${id}'`:'null'})">保存</button></div>`)}
+async function saveCustomer(id){if(!$('fN').value.trim()){toast('お名前を入力してください');return}const c=id?custOf(id):{};
+ const nc=await call('customer',{method:'POST',body:JSON.stringify({...c,id:id||undefined,name:$('fN').value.trim(),kana:$('fK').value,email:$('fE').value,tel:$('fT').value,company:$('fCo').value,referrer:$('fR').value,birthday:$('fB').value,tags:$('fG').value.split(/[、,，]/).map(s=>s.trim()).filter(Boolean),notes:$('fM').value})});
+ if(id)Object.assign(c,nc);else DB.customers.push(nc);toast('保存しました');renderAll();showCustomer(nc.id)}
+async function delCustomer(id){if(!confirm('この顧客情報を削除します。予約の記録は残ります。よろしいですか？'))return;await call('customer?id='+id,{method:'DELETE'});DB.customers=DB.customers.filter(c=>c.id!==id);closeSheet();toast('削除しました');renderAll()}
+function csv(){const h=['お名前','フリガナ','メール','電話','会社・肩書き','ご紹介者','誕生日','タグ','ご利用回数','累計金額','最終利用','メモ'];
+ const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;const rows=DB.customers.map(c=>{const s=statsOf(c);return[c.name,c.kana,c.email,c.tel,c.company,c.referrer,c.birthday,(c.tags||[]).join('、'),s.n,s.spend,s.last,c.notes].map(q).join(',')});
+ const blob=new Blob(['﻿'+[h.map(q).join(','),...rows].join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`na902-guests-${DB.today}.csv`;a.click()}
+
+// ---------- アクセス ----------
+document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rng button').forEach(x=>x.classList.toggle('on',x===b));days=+b.dataset.d;loadHits()});
+async function loadHits(){HITS=await call('hits?days='+days);renderAcc()}
+function renderAcc(){if(!HITS)return;const h=HITS;
+ $('aVis').textContent=h.visits.toLocaleString();$('aPv').textContent=h.total.toLocaleString();$('aPer').textContent=h.visits?(h.total/h.visits).toFixed(1):'0';
+ $('aMob').textContent=(h.total?Math.round(h.mobile/h.total*100):0)+'%';$('aEn').textContent=(h.total?Math.round((h.lang.en||0)/h.total*100):0)+'%';
+ const W=480,H=170,pl=28,pr=6,pt=10,pb=24,max=Math.max(...h.days.map(d=>d.visits),4)*1.15,bw=(W-pl-pr)/h.days.length,y=v=>pt+(H-pt-pb)*(1-v/max);let g='';
+ [0,.5,1].forEach(f=>{const v=Math.round(max/1.15*f);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#E6E0D5"/><text x="${pl-6}" y="${y(v)+3}" text-anchor="end">${v}</text>`});
+ const every=Math.ceil(h.days.length/7);
+ h.days.forEach((d,i)=>{const x=pl+bw*i,w=Math.max(2,bw-2),top=y(d.visits),hh=H-pb-top,r=Math.min(3,hh,w/2);
+  if(hh>0)g+=`<path d="M${x+1},${H-pb} V${top+r} Q${x+1},${top} ${x+1+r},${top} H${x+1+w-r} Q${x+1+w},${top} ${x+1+w},${top+r} V${H-pb} Z" fill="#8B7355"/>`;
+  if(i%every===0||i===h.days.length-1)g+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${+d.d.slice(5,7)}/${+d.d.slice(8)}</text>`;
+  g+=`<rect x="${x}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent" data-tip="${+d.d.slice(5,7)}月${+d.d.slice(8)}日<br>訪問 ${d.visits} · 閲覧 ${d.views}"/>`});
+ g+=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#CFC7BA"/>`;
+ $('cDays').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="日別の訪問数">${g}</svg>`;
+ const rk=Object.entries(h.byView).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...rk.map(r=>r[1]));
+ $('aRank').innerHTML=rk.map(([v,n])=>`<div class="r"><span>${VN[v]||v}</span><span class="track"><i style="width:${n/mx*100}%"></i></span><span class="n">${n}</span></div>`).join('')||'<div class="empty">まだ記録がありません</div>';
+ const steps=['home','gather','stay','pass','guest','thanks'],base=h.byView.home||0;
+ $('aFun').innerHTML=base?steps.map(v=>{const n=h.byView[v]||0;return `<div class="r"><span>${VN[v]}</span><span class="track"><i style="width:${n/base*100}%"></i></span><span class="n">${n}<span style="font-size:11px;color:var(--mute)"> ${Math.round(n/base*100)}%</span></span></div>`}).join(''):'<div class="empty">まだ記録がありません</div>'}
+
+// ---------- 設定 ----------
+function renderSet(){const s=DB.settings;$('sRent').value=(s.rent||0).toLocaleString();$('sTarget').value=(s.target||0).toLocaleString();
+ const t=new Date();let r='';for(let k=-1;k<11;k++){const d=new Date(t.getFullYear(),t.getMonth()+k,1),m=ym(d);r+=`<tr><td>${d.getFullYear()}年${d.getMonth()+1}月</td><td><input data-m="${m}" inputmode="numeric" placeholder="${(s.target||0).toLocaleString()}" value="${s.targets?.[m]!=null?s.targets[m].toLocaleString():''}"></td></tr>`}
+ $('sMonths').innerHTML=r}
+const num=v=>+String(v).replace(/[^\d]/g,'')||0;
+async function saveSettings(){const targets={...(DB.settings.targets||{})};document.querySelectorAll('#sMonths input').forEach(i=>{if(i.value.trim())targets[i.dataset.m]=num(i.value);else delete targets[i.dataset.m]});
+ DB.settings=await call('settings',{method:'POST',body:JSON.stringify({rent:num($('sRent').value),target:num($('sTarget').value),targets})});toast('保存しました');renderAll()}
+
+// ---------- 共通 ----------
+function openSheet(h){$('pn').innerHTML=h;$('sheet').classList.add('on');$('pn').scrollTop=0;document.body.style.overflow='hidden'}
+function closeSheet(){$('sheet').classList.remove('on');document.body.style.overflow=''}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));scrollTo(0,0);if(b.dataset.v==='acc'&&!HITS)loadHits()});
+const tip=$('tip');
+function showTip(e){const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.classList.remove('on');return}tip.innerHTML=t.dataset.tip;tip.classList.add('on');const x=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12);tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+'px'}
+document.addEventListener('pointermove',showTip);document.addEventListener('pointerdown',showTip);addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+function renderAll(){renderDash();renderBook();renderCust();renderSet();renderAcc()}
+(async()=>{try{DB=await call('boot');renderAll()}catch(_){toast('読み込めませんでした')}})();
+</script>
+</body></html>

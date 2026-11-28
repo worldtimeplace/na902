@@ -39,3 +39,14 @@
 ## 一時的に外しているもの
 
 お酒の販売許可が取れるまで、The Cellar（物販）と In-Room Bar（冷蔵庫の注文・決済）は外しています。コードは Git の履歴に残っているので、許可が取れたら戻せます。
+
+## 管理者ページ（na902.com/admin）
+
+予約・売上・目標・アクセス・顧客台帳を見られる、運営者だけのページです。
+
+- 入るには **管理者パスワード** が必要です。Netlify の「Site configuration → Environment variables」に
+  **Key：`ADMIN_PASSCODE`** で設定します（会員用の `SITE_PASSCODE` とは別のものにしてください）。
+- 30分操作がないと自動でログアウトします。パスワードを変えると全員がログアウトされます。
+- 予約・顧客・アクセス記録は Netlify Blobs（このサイト専用の非公開ストレージ）に保存され、GitHub には入りません。
+- 会員サイトからの予約リクエストは、これまでどおり Netlify Forms にも届きます（メール通知用）。
+- 管理画面のデザインを直すときは `src/admin-ui.html` を編集し、`node scripts/build-admin.mjs` を実行します。

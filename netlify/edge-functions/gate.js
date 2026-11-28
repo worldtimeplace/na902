@@ -73,6 +73,9 @@ export default async (request, context) => {
 
   const url = new URL(request.url);
 
+  // 管理者ページは、別の管理者パスワードで守る（netlify/functions/admin.mjs）
+  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return context.next();
+
   if (url.pathname === "/__exit") {
     return new Response(null, {
       status: 303,

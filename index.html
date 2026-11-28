@@ -540,7 +540,9 @@ let cart=[];
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
 // nav
-function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));menu(0);window.scrollTo(0,0);hdState();if(v==='pass')renderCart();pbarState()}
+const SID=(()=>{try{let s=sessionStorage.getItem('na902-s');if(!s){s=Math.random().toString(36).slice(2,12);sessionStorage.setItem('na902-s',s)}return s}catch(_){return 'x'}})();
+let lastV='';function track(v){if(v===lastV)return;lastV=v;try{fetch('/api/t',{method:'POST',keepalive:true,body:JSON.stringify({v,s:SID,l:LANG})}).catch(()=>{})}catch(_){}}
+function go(v){track(v);document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));menu(0);window.scrollTo(0,0);hdState();if(v==='pass')renderCart();pbarState()}
 function menu(o){$('ov').classList.toggle('on',!!o);$('ov').setAttribute('aria-hidden',o?'false':'true');document.body.style.overflow=o?'hidden':''}
 function hdState(){const home=$('home').classList.contains('on');$('hd').classList.toggle('solid',!home||scrollY>innerHeight*.62)}
 addEventListener('scroll',hdState,{passive:true});
@@ -556,7 +558,7 @@ return `<div class="evc"><div class="when">${when}${tag?`<span class="tag">${tag
 <dl><dt>${T('時間','Time')}</dt><dd>${e.h}</dd><dt>${T('会費','Fee')}</dt><dd>${yen(e.p)}<span style="color:var(--mute)">${T('（お一人様）',' per guest')}</span></dd><dt>${T('空席','Seats')}</dt><dd>${left>0?T(`残り ${left} 席`,`${left} left`):T('満席','Full')}<span style="color:var(--mute)">${T(`（定員 ${e.cap} 名）`,` of ${e.cap}`)}</span></dd></dl>
 <button class="btn-ev" onclick="addEv(${i},this)"${left<=0?' disabled':''}>${left<=0?T('満席','FULL'):T('この回を申し込む','REQUEST A SEAT')}</button></div>`}).join('')}
 renderEv();
-function addEv(i,b){const e=EVENTS[i];cart.push({n:e.t,s:`${e.d.getMonth()+1}/${e.d.getDate()} · ${T('1 名','1 guest')}`,p:e.p});b.classList.add('on');b.textContent=T('パスに追加しました','ADDED TO YOUR PASS');b.disabled=false;b.onclick=null;badge();toast(T('Gathering をパスに追加しました','Added to your Pass'))}
+function addEv(i,b){const e=EVENTS[i];cart.push({n:e.t,s:`${e.d.getMonth()+1}/${e.d.getDate()} · ${T('1 名','1 guest')}`,p:e.p,kind:'event',date:e.date,guests:1});b.classList.add('on');b.textContent=T('パスに追加しました','ADDED TO YOUR PASS');b.disabled=false;b.onclick=null;badge();toast(T('Gathering をパスに追加しました','Added to your Pass'))}
 // products
 // calendar
 let vm=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),ci=null,co=null;
@@ -582,7 +584,7 @@ function upd(){const f=d=>d?(LANG==='en'?d.toLocaleDateString('en-GB',{weekday:'
  $('ci').textContent=ci?f(ci):T('— 日付を選択','— Select dates');$('co').textContent=f(co);
  const n=ci&&co?Math.round((co-ci)/864e5):0;$('nights').textContent=n+(n===1?' Night':' Nights')+(n?` · ${yen(rate(n))}/${T('泊','night')}`:'');$('stayTotal').textContent=yen(n*rate(n))}
 function addStay(){if(!(ci&&co)){toast(T('チェックイン・アウト日を選択してください','Please select check-in and check-out dates'));return}const n=Math.round((co-ci)/864e5);
- cart.push({n:`Stay · ${n} ${T('泊',n===1?'night':'nights')}`,s:`${ci.getMonth()+1}/${ci.getDate()} – ${co.getMonth()+1}/${co.getDate()} · ${$('gs').value} ${T('名','guests')}`,p:n*rate(n)});badge();toast(T('ご滞在をパスに追加しました','Stay added to your Pass'))}
+ cart.push({n:`Stay · ${n} ${T('泊',n===1?'night':'nights')}`,s:`${ci.getMonth()+1}/${ci.getDate()} – ${co.getMonth()+1}/${co.getDate()} · ${$('gs').value} ${T('名','guests')}`,p:n*rate(n),kind:'stay',date:key(ci),end:key(co),nights:n,guests:+$('gs').value||1});badge();toast(T('ご滞在をパスに追加しました','Stay added to your Pass'))}
 // cart
 function badge(){pbarState()}
 function renderCart(){$('cart').innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><div><div style="font-family:var(--serif);font-size:17px">${c.n}</div><div style="font-size:11px;color:var(--mute);margin-top:4px">${c.s}</div></div><div style="text-align:right">${yen(c.p)}<div onclick="cart.splice(${i},1);badge();renderCart()" style="font-size:10px;color:var(--bronze);margin-top:6px;cursor:pointer;letter-spacing:.2em;padding:6px 0">REMOVE</div></div></div>`).join(''):`<p class="jp" style="padding:18px 0;border-bottom:1px solid var(--line)">${T('まだ何も選ばれていません。','Nothing selected yet.')}</p>`;
@@ -603,7 +605,14 @@ async function submitReq(){const f=$('reqForm');let bad=0;
  f.payment.value=(document.querySelector('input[name=pm]:checked')||{}).value||'';
  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-  if(!r.ok)throw 0;cart=[];badge();f.reset();go('thanks')}
+  if(!r.ok)throw 0;
+  // 管理者ページの予約一覧にも保存（失敗してもお客様側の送信は完了扱い）
+  const fd=Object.fromEntries(new FormData(f));
+  fetch('/api/request',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({
+   lang:LANG,payment:fd.payment,'bot-field':fd['bot-field'],
+   items:cart.map(c=>({kind:c.kind,title:c.n,date:c.date,end:c.end,nights:c.nights,guests:c.guests,price:c.p})),
+   guest:{...fd,marketing:fd.newsletter?'希望':''}})}).catch(()=>{});
+  cart=[];badge();f.reset();go('thanks')}
  catch(_){toast(T('送信できませんでした。時間をおいて再度お試しください','Could not send. Please try again shortly.'))}
  finally{btn.textContent='Send Request';chk()}}
 cal();
@@ -615,6 +624,7 @@ function setLang(l){LANG=l;document.documentElement.lang=l;document.body.classLi
  renderEv();upd();cal();renderCart();pbarState()}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 setTimeout(()=>document.body.classList.remove('arrive'),4200);
+setTimeout(()=>track('home'),50);
 setLang((()=>{try{const s=localStorage.getItem('na902-lang');if(s)return s}catch(_){}return (navigator.language||'ja').toLowerCase().startsWith('ja')?'ja':'en'})());
 </script>
 
