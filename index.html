@@ -304,7 +304,7 @@ h2{font-size:clamp(30px,7.4vw,44px);margin:8px 0 14px}
 </header>
 <div class="ov" id="ov" aria-hidden="true">
   <div class="ov-top"><span class="cap" style="color:#8E8475;letter-spacing:.5em">NA 902</span><button onclick="menu(0)">Close ✕</button></div>
-  <ul><li><button onclick="go('home')"><span class="n">—</span><b>Home</b><small class="ja">ホーム</small></button></li><li><button onclick="go('gather')"><span class="n">I</span><b>Gatherings</b><small class="ja">テイスティングの会</small></button></li><li><button onclick="go('stay')"><span class="n">II</span><b>Stay</b><small class="ja">貸切でのご滞在</small></button></li><li><button onclick="go('cellar')"><span class="n">III</span><b>The Cellar</b><small class="ja">ここでしか手に入らないもの</small></button></li><li><button onclick="location.href='in-room.html'"><span class="n">IV</span><b>In-Room Bar</b><small class="ja">ご滞在中のお飲み物</small></button></li><li><button onclick="go('pass')"><span class="n">—</span><b>Your Pass</b><small class="ja">ご予約の内容</small></button></li></ul>
+  <ul><li><button onclick="go('home')"><span class="n">—</span><b>Home</b><small class="ja">ホーム</small></button></li><li><button onclick="go('gather')"><span class="n">I</span><b>Gatherings</b><small class="ja">テイスティングの会</small></button></li><li><button onclick="go('stay')"><span class="n">II</span><b>Stay</b><small class="ja">貸切でのご滞在</small></button></li><li><button onclick="go('pass')"><span class="n">—</span><b>Your Pass</b><small class="ja">ご予約の内容</small></button></li></ul>
   <div class="ov-foot"><div class="lang" role="group" aria-label="Language"><button data-l="ja">JP</button><button data-l="en">EN</button></div><a href="/__exit">Sign out</a></div>
 </div>
 
@@ -342,19 +342,13 @@ h2{font-size:clamp(30px,7.4vw,44px);margin:8px 0 14px}
       </div>
     </article>
     <article class="ed">
-      <div class="ph still"><img src="img/menu/bollinger-rose-750.jpg" alt="Bollinger Rosé"></div>
+      <div class="ph" style="background-image:url(img/bath.jpg)"></div>
       <div class="tx">
-        <div class="cap">04</div>
-        <h3>In-Room Bar</h3>
-        <p class="jp"><span class="ja">ボランジェをはじめとするお飲み物と、おつまみ。<br>お部屋からご注文いただけます。</span><span class="en">Bollinger, selected drinks and small bites,<br>ordered from the room.</span></p>
-        <button class="lk" onclick="location.href='in-room.html'"><span class="ja">メニューを見る</span><span class="en">See the menu</span></button>
+        <div class="cap">03</div>
+        <h3>In the Room</h3>
+        <p class="jp"><span class="ja">冷蔵庫には、お飲み物をご用意しております。<br>ご滞在のためのアメニティも、すべてお部屋に。</span><span class="en">Drinks are prepared in the refrigerator,<br>with every amenity for your stay in the room.</span></p>
       </div>
     </article>
-    <div class="cellarline">
-      <div><div class="cap">03</div><h3 style="margin-top:6px">The Cellar</h3></div>
-      <p class="jp"><span class="ja">NA 902 限定のお酒と品々。</span><span class="en">Bottles and objects available only at NA 902.</span></p>
-      <button class="lk" onclick="go('cellar')"><span class="ja">セラーへ</span><span class="en">Enter the Cellar</span></button>
-    </div>
 
     <section class="res">
       <h2>The Residence</h2>
@@ -369,7 +363,6 @@ h2{font-size:clamp(30px,7.4vw,44px);margin:8px 0 14px}
         <div style="background-image:url(img/bath.jpg)"></div>
         <div style="background-image:url(img/stairs.jpg)"></div>
         <div style="background-image:url(img/bath2.jpg)"></div>
-        <div style="background-image:url(img/kitchen.jpg)"></div>
       </div>
       <p class="note"><span class="ja">住所・入室方法はご予約確定後にのみお知らせいたします。</span><span class="en">The address and entry details are shared only once your reservation is confirmed.</span></p>
     </section>
@@ -418,14 +411,6 @@ h2{font-size:clamp(30px,7.4vw,44px);margin:8px 0 14px}
   <div class="total"><span class="cap" id="nights">0 Nights</span><b id="stayTotal">¥0</b></div>
   <button class="btn fill" onclick="addStay()">Reserve the Room</button>
   <p class="note"><span class="ja">※ Gathering 開催日の夜はご宿泊をお受けしておりません。<br>※ チェックイン 16:00 / チェックアウト 11:00</span><span class="en">* Stays are not available on Gathering nights.<br>* Check-in 4:00 pm / Check-out 11:00 am</span></p>
-</div></div></section>
-
-<!-- CELLAR -->
-<section class="view" id="cellar"><div class="page"><div class="narrow">
-  <div class="sec-top"><div class="cap">03</div><h2>The Cellar</h2>
-  <p class="jp"><span class="ja">NA 902 限定のお酒と品々。<br>会の当日のお受け取り、またはご配送にて。</span><span class="en">Bottles and objects available only at NA 902.<br>Collect at a gathering, or have them delivered.</span></p></div>
-  <div id="prodList"></div>
-  <p class="note"><span class="ja">※ 商品名・価格はサンプルです。</span><span class="en">* Product names and prices are samples.</span></p>
 </div></div></section>
 
 <!-- PASS -->
@@ -486,16 +471,16 @@ h2{font-size:clamp(30px,7.4vw,44px);margin:8px 0 14px}
   <div class="cap subh">IV · <span class="ja">個人情報の取り扱いについて</span><span class="en">Privacy notice</span></div>
   <div class="policy"><div class="ja">
     <h4>1. 取得する情報</h4>お名前、フリガナ、連絡先（メールアドレス・電話番号）、ご紹介者、ご宿泊の場合はご住所・ご職業・同伴者さまのお名前、海外居住の方は国籍・旅券番号、ならびにご記入いただいたアレルギー・ご要望。
-    <h4>2. 利用目的</h4>(1) ご予約の確認・確定・変更のご連絡 (2) ご来訪・ご宿泊当日のご案内と入室方法のお知らせ (3) 法令に基づく宿泊者名簿の作成と本人確認 (4) お食事・お飲み物のご用意 (5) 物販商品の発送 (6) ご同意いただいた場合に限り、今後の会やセラーのご案内。これ以外の目的には使用しません。
-    <h4>3. 第三者への提供</h4>法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。ただし、決済処理のため決済代行会社に、商品発送のため配送業者に、フォームの受付・保管のためウェブサイトの運営基盤（Netlify, Inc.）に、必要な範囲で情報をお預けします。カード番号は決済代行会社の画面でのみ入力いただき、当方では保持しません。
+    <h4>2. 利用目的</h4>(1) ご予約の確認・確定・変更のご連絡 (2) ご来訪・ご宿泊当日のご案内と入室方法のお知らせ (3) 法令に基づく宿泊者名簿の作成と本人確認 (4) お食事・お飲み物のご用意 (5) ご同意いただいた場合に限り、今後の会のご案内。これ以外の目的には使用しません。
+    <h4>3. 第三者への提供</h4>法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。ただし、決済処理のため決済代行会社に、フォームの受付・保管のためウェブサイトの運営基盤（Netlify, Inc.）に、必要な範囲で情報をお預けします。カード番号は決済代行会社の画面でのみ入力いただき、当方では保持しません。
     <h4>4. 保管と管理</h4>アクセス権限を限定したうえで適切に管理し、目的を終えた情報は速やかに削除します。宿泊者名簿は法令の定める期間（3年間）保存したのち削除します。
     <h4>5. 開示・訂正・削除</h4>ご本人からのご請求があれば、ご本人確認のうえ、保有する情報の開示・訂正・利用停止・削除に応じます。
     <h4>6. 写真の撮影について</h4>会の様子を撮影・公開する場合は、事前にお声がけし、ご了承いただいた方のみ掲載します。
     <h4>7. お問い合わせ窓口</h4>room902 運営事務局（事業者名・所在地・連絡先を記載）<br>制定日：2026年◯月◯日
   </div><div class="en">
     <h4>1. Information we collect</h4>Your name, name reading, contact details (email and phone), introducer; for stays, your address, occupation and the names of accompanying guests; for overseas residents, nationality and passport number; and any allergies or requests you share.
-    <h4>2. How we use it</h4>(1) To confirm, finalise or change your reservation (2) To guide you on the day and share entry details (3) To keep the guest register and verify identity as required by law (4) To prepare food and drinks (5) To ship purchases (6) Only with your consent, to tell you about future gatherings and the Cellar. We use it for nothing else.
-    <h4>3. Sharing with third parties</h4>We do not share your information without consent, except where required by law. We share only what is necessary with our payment processor, shipping carriers, and our website platform (Netlify, Inc.) for receiving and storing forms. Card numbers are entered only on the payment processor's page and are never held by us.
+    <h4>2. How we use it</h4>(1) To confirm, finalise or change your reservation (2) To guide you on the day and share entry details (3) To keep the guest register and verify identity as required by law (4) To prepare food and drinks (5) Only with your consent, to tell you about future gatherings. We use it for nothing else.
+    <h4>3. Sharing with third parties</h4>We do not share your information without consent, except where required by law. We share only what is necessary with our payment processor and our website platform (Netlify, Inc.) for receiving and storing forms. Card numbers are entered only on the payment processor's page and are never held by us.
     <h4>4. Storage</h4>Access is restricted and information is deleted promptly once no longer needed. The guest register is kept for the legally required period (three years) and then deleted.
     <h4>5. Access, correction, deletion</h4>On request and after verifying your identity, we will disclose, correct, stop using or delete the information we hold about you.
     <h4>6. Photography</h4>If we photograph or share a gathering, we will ask beforehand and include only those who agree.
@@ -507,7 +492,7 @@ h2{font-size:clamp(30px,7.4vw,44px);margin:8px 0 14px}
     <label class="chk"><input type="checkbox" name="agree_rules" value="同意" data-req><span><span class="ja">ハウスルール・キャンセルポリシーに同意します。</span><span class="en">I agree to the house rules and cancellation policy.</span><small><span class="ja">他のゲストの情報・会の内容を外部に公開しないことを含みます。</span><span class="en">Including not sharing other guests’ details or what happens here.</span></small></span><span class="tag"><span class="ja">必須</span><span class="en">Required</span></span></label>
     <label class="chk"><input type="checkbox" name="age20" value="確認" data-req><span><span class="ja">20歳以上であることを確認します。</span><span class="en">I confirm I am 20 or older.</span></span><span class="tag"><span class="ja">必須</span><span class="en">Required</span></span></label>
     <label class="chk" id="chkStay"><input type="checkbox" name="agree_register" value="同意"><span><span class="ja">宿泊者名簿への記載と、チェックイン時の本人確認書類のご提示に同意します。</span><span class="en">I agree to be entered in the guest register and to show ID at check-in.</span><small><span class="ja">ご宿泊を含むご予約の場合は必須です。</span><span class="en">Required for reservations that include a stay.</span></small></span><span class="tag"><span class="ja">宿泊時必須</span><span class="en">Required for stays</span></span></label>
-    <label class="chk"><input type="checkbox" name="newsletter" value="希望"><span><span class="ja">今後の会やセラーのご案内をメールで受け取ります。</span><span class="en">Send me news of future gatherings and the Cellar by email.</span></span><span class="tag opt"><span class="ja">任意</span><span class="en">Optional</span></span></label>
+    <label class="chk"><input type="checkbox" name="newsletter" value="希望"><span><span class="ja">今後の会のご案内をメールで受け取ります。</span><span class="en">Send me news of future gatherings by email.</span></span><span class="tag opt"><span class="ja">任意</span><span class="en">Optional</span></span></label>
   </div>
   <button type="submit" class="btn fill" id="sendBtn" style="margin-top:30px" disabled>Send Request</button>
   <p class="note"><span class="ja">送信後、内容を確認のうえ 24 時間以内にご連絡いたします。この時点ではご予約は確定していません。</span><span class="en">We will reply within 24 hours. Your reservation is not confirmed until then.</span></p>
@@ -531,7 +516,6 @@ const D=window.R902||{events:[],booked:[],products:[]};
 const TODAY=(()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())})();
 const EVENTS=D.events.map(e=>({...e,d:new Date(e.date+'T00:00:00')})).filter(e=>e.d>=TODAY).sort((a,b)=>a.d-b.d);
 const BOOKED=D.booked;
-const PRODUCTS=D.products;
 let cart=[];
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
@@ -550,9 +534,6 @@ function renderEv(){$('evList').innerHTML=EVENTS.map((e,i)=>`<div class="ev"><di
 renderEv();
 function addEv(i,b){const e=EVENTS[i];cart.push({n:e.t,s:`${e.d.getMonth()+1}/${e.d.getDate()} · ${T('1 名','1 guest')}`,p:e.p});b.classList.add('on');b.textContent='Requested';badge();toast(T('Gathering をパスに追加しました','Added to your Pass'))}
 // products
-function renderProd(){$('prodList').innerHTML=PRODUCTS.map((p,i)=>`<div class="prod"><div class="img" style="background:${p.c}"><span>NA 902</span></div><div><span class="excl">ONLY AT NA 902</span><h3>${p.n}</h3><div class="meta" style="font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:6px">${T(p.s,p.s_en||p.s)}</div><div class="p">${yen(p.p)}</div><button class="mini" onclick="addP(${i})">Add to Pass</button></div></div>`).join('')}
-renderProd();
-function addP(i){const p=PRODUCTS[i];cart.push({n:p.n,s:T('1 点','1 item'),p:p.p});badge();toast(T('セラーの品をパスに追加しました','Added to your Pass'))}
 // calendar
 let vm=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),ci=null,co=null;
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -607,7 +588,7 @@ function setLang(l){LANG=l;document.documentElement.lang=l;document.body.classLi
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
  const lf=document.querySelector('#reqForm [name=lang]');if(lf)lf.value=l;
  try{localStorage.setItem('na902-lang',l)}catch(_){}
- renderEv();renderProd();upd();cal();renderCart();pbarState()}
+ renderEv();upd();cal();renderCart();pbarState()}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 setTimeout(()=>document.body.classList.remove('arrive'),4200);
 setLang((()=>{try{const s=localStorage.getItem('na902-lang');if(s)return s}catch(_){}return (navigator.language||'ja').toLowerCase().startsWith('ja')?'ja':'en'})());
